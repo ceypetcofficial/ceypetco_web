@@ -21,7 +21,7 @@ import HistoricalPricesPage from './components/HistoricalPricesPage.jsx';
 import ManagedPage, { ManagedSections } from './components/ManagedPage.jsx';
 import GalleryPage from './components/GalleryPage.jsx';
 
-const careerDocumentDownloadUrl = (documentUrl, documentName) => {
+const uploadedDocumentDownloadUrl = (documentUrl, documentName) => {
   const displayedUrl = displayImageUrl(documentUrl);
   if (!displayedUrl || !documentName) return displayedUrl;
   try {
@@ -5883,7 +5883,7 @@ function InnerPage({ type, preserveTemplate, managedSections }) {
                         ? job.documents
                         : job.document ? [{ url: job.document, name: job.documentName, buttonText: job.downloadButtonText }] : [])
                         .filter((document) => document?.url)
-                        .map((document, documentIndex) => <a className="career-document-download" key={`${document.url}-${documentIndex}`} href={careerDocumentDownloadUrl(document.url, document.name)} download={document.name || undefined}>{document.buttonText || `Download document ${documentIndex + 1}`} <Icon name="download" size={17} /></a>)}
+                        .map((document, documentIndex) => <a className="career-document-download" key={`${document.url}-${documentIndex}`} href={uploadedDocumentDownloadUrl(document.url, document.name)} download={document.name || undefined}>{document.buttonText || `Download document ${documentIndex + 1}`} <Icon name="download" size={17} /></a>)}
                     </div>
                   </article>
                 ))
@@ -5993,13 +5993,13 @@ function App() {
   // below clears the previous response; without this guard, old overrides can
   // be written into matching headings on the new page.
   const activeManagedPage = managedPagePath === path ? managedPage : null;
-  const preserveOriginalTemplate = new Set([
-    '/', '/about', '/history', '/services', '/management', '/subsidiaries', '/energy-ministries',
-    '/marketing-sales', '/refinery', '/aviation', '/agro-chemicals', '/lubricants',
-    '/services/marine-bunkering', '/bunkering', '/electric-mobility', '/ev-charging',
-    '/news', '/notices', '/tenders', '/projects', '/careers', '/annual-reports', '/contact',
-    '/regional-offices', '/right-to-information', '/consumer-registration', '/online-banking',
-    '/mobile-app', '/media', '/gallery', '/brochures',
+  const preserveOriginalTemplate = Boolean(pageData[cleanPath]) || new Set([
+    '/', '/about', '/history', '/services', '/products', '/management', '/subsidiaries', '/energy-ministries',
+    '/marketing-sales', '/marketing-sales/historical-prices', '/refinery', '/aviation', '/agro-chemicals', '/lubricants',
+    '/services/marine-bunkering', '/bunkering', '/electric-mobility', '/ev-charging', '/special-chemicals', '/bitumen',
+    '/news', '/notices', '/tenders', '/projects', '/careers', '/corporate-life', '/current-opportunities',
+    '/annual-reports', '/publications', '/contact', '/regional-offices', '/right-to-information',
+    '/consumer-registration', '/online-banking', '/mobile-app', '/media', '/gallery', '/brochures',
   ]).has(cleanPath);
   const managedPageHasContent = Boolean(
     activeManagedPage &&
@@ -7133,8 +7133,10 @@ function TenderDownloadModal({ tender, onClose }) {
         email,
         mobileNumber
       });
-      // Success: download and close
-      window.open(tender.url, '_blank');
+      // Route local uploads through the API download handler instead of
+      // exposing the raw Nginx storage path. This also safely encodes complex
+      // storage names and supplies a user-friendly download filename.
+      window.open(uploadedDocumentDownloadUrl(tender.url, tender.documentName), '_blank');
       onClose();
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to request download');
