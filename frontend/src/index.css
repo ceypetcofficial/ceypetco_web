@@ -14464,3 +14464,82 @@
     animation: none !important;
   }
 }
+
+/* Final responsive leadership overrides. Keep these last in the cascade. */
+@media (min-width: 901px) {
+  .site-shell .management-profile-details {
+    padding: clamp(82px, 7vw, 128px) 0;
+  }
+
+  .site-shell .management-profile-details-grid.container {
+    width: min(calc(100% - 96px), 1720px);
+    max-width: 1720px;
+    margin-inline: auto;
+    grid-template-columns: minmax(400px, .85fr) minmax(0, 2.15fr);
+    gap: clamp(72px, 6vw, 120px);
+  }
+
+  .site-shell .management-profile-details h2 {
+    max-width: none;
+    font-size: clamp(54px, 3.8vw, 76px);
+    line-height: .96;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  .site-shell .management-profile-biography {
+    width: 100%;
+    max-width: none;
+    padding-top: 12px;
+    padding-right: clamp(0px, 2vw, 32px);
+  }
+
+  .site-shell .management-profile-biography p {
+    color: #294b56;
+    font-size: clamp(24px, 1.5vw, 29px);
+    line-height: 1.68;
+  }
+
+  .site-shell .management-profile-biography p + p {
+    margin-top: clamp(34px, 2.5vw, 46px);
+  }
+}
+
+@media (max-width: 700px) {
+  .site-shell .management-profile-photo,
+  .site-shell .management-profile-photo.has-transparent-portrait {
+    min-height: 0;
+    aspect-ratio: 4 / 5.15;
+    background:
+      radial-gradient(circle at 68% 25%, rgba(139, 160, 166, .5), transparent 42%),
+      linear-gradient(145deg, #18353d 0%, #526970 58%, #213d45 100%);
+  }
+
+  .site-shell .management-profile-photo img,
+  .site-shell .management-profile-photo.has-transparent-portrait img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .site-shell .management-profile-copy h1 {
+    max-width: 100%;
+    font-size: clamp(32px, 8.8vw, 38px);
+    line-height: .98;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .site-shell .management-profile-copy h1 {
+    font-size: clamp(30px, 8.6vw, 34px);
+  }
+}
