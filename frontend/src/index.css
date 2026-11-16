@@ -280,6 +280,148 @@
   }
 }
 
+/* Larger, easier-to-read professional profile content. */
+.site-shell .management-profile-details-grid {
+  grid-template-columns: minmax(280px, .8fr) minmax(0, 1.75fr);
+  gap: clamp(54px, 7vw, 112px);
+}
+
+.site-shell .management-profile-details header .eyebrow {
+  font-size: 12px;
+  letter-spacing: .18em;
+}
+
+.site-shell .management-profile-details h2 {
+  max-width: 10ch;
+  font-size: clamp(54px, 5vw, 82px);
+  line-height: .94;
+}
+
+.site-shell .management-profile-biography {
+  width: 100%;
+  max-width: 64ch;
+}
+
+.site-shell .management-profile-biography p {
+  color: #294b56;
+  font-size: clamp(22px, 1.45vw, 27px);
+  line-height: 1.7;
+}
+
+.site-shell .management-profile-biography p + p {
+  margin-top: clamp(28px, 2.4vw, 38px);
+}
+
+@media (max-width: 700px) {
+  .site-shell .management-profile-details-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .site-shell .management-profile-details h2 {
+    max-width: none;
+    font-size: clamp(46px, 13vw, 62px);
+  }
+
+  .site-shell .management-profile-biography p {
+    font-size: clamp(19px, 5.4vw, 22px);
+    line-height: 1.68;
+  }
+}
+
+/* Final mobile profile composition: full portrait, clean names and readable copy. */
+@media (max-width: 700px) {
+  .site-shell .management-profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .site-shell .management-profile-back {
+    top: 16px;
+    left: 18px;
+    padding: 9px 12px;
+    background: rgba(2, 21, 27, .72);
+  }
+
+  .site-shell .management-profile-photo,
+  .site-shell .management-profile-photo.has-transparent-portrait {
+    min-height: 0;
+    aspect-ratio: 4 / 5.15;
+    background:
+      radial-gradient(circle at 68% 25%, rgba(139, 160, 166, .5), transparent 42%),
+      linear-gradient(145deg, #18353d 0%, #526970 58%, #213d45 100%);
+  }
+
+  .site-shell .management-profile-photo img,
+  .site-shell .management-profile-photo.has-transparent-portrait img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: brightness(1.06) saturate(1.02) contrast(1.02)
+      drop-shadow(0 18px 26px rgba(0, 0, 0, .2));
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .site-shell .management-profile-photo::before,
+  .site-shell .management-profile-photo.has-transparent-portrait::before {
+    background: linear-gradient(180deg, transparent 68%, rgba(2, 18, 23, .28) 100%);
+  }
+
+  .site-shell .management-profile-copy {
+    width: 100%;
+    min-height: 0;
+    padding: 38px 28px 44px;
+    text-align: left;
+  }
+
+  .site-shell .management-profile-intro,
+  .site-shell .management-profile-body {
+    width: 100%;
+    text-align: left;
+  }
+
+  .site-shell .management-profile-copy h1 {
+    max-width: 100%;
+    margin-bottom: 24px;
+    font-size: clamp(32px, 8.8vw, 38px);
+    line-height: .98;
+    letter-spacing: -.04em;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  .site-shell .management-profile-role {
+    max-width: 100%;
+    margin: 0;
+    font-size: clamp(23px, 6.5vw, 28px);
+    text-align: left;
+  }
+
+  .site-shell .management-profile-description {
+    max-width: 34ch;
+    margin-top: 28px;
+    font-size: 17px;
+    line-height: 1.68;
+  }
+}
+
+@media (max-width: 390px) {
+  .site-shell .management-profile-copy {
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  .site-shell .management-profile-copy h1 {
+    font-size: clamp(30px, 8.6vw, 34px);
+  }
+}
+
 /* Refined fullscreen gallery viewer */
 .gallery-viewer{background:radial-gradient(circle at 50% 20%,rgba(21,71,82,.32),transparent 42%),rgba(1,13,18,.96);backdrop-filter:blur(18px) saturate(.8);animation:gallery-viewer-in .22s ease-out}.gallery-viewer-glow{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(220,38,38,.08),transparent 28%,transparent 72%,rgba(20,92,107,.09))}.gallery-viewer-panel{display:grid;grid-template-rows:58px minmax(0,1fr) auto;width:min(1240px,calc(100vw - 72px))!important;max-width:calc(100vw - 72px)!important;max-height:calc(100vh - 44px);overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:#071b22;box-shadow:0 35px 100px rgba(0,0,0,.58),0 0 0 1px rgba(255,255,255,.025);animation:gallery-panel-in .28s cubic-bezier(.2,.75,.25,1)}.gallery-viewer-top{height:58px;padding:0 14px 0 22px;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(7,27,34,.94)}.gallery-viewer-brand{display:flex;align-items:center;gap:12px}.gallery-viewer-brand span{color:#ff6c62;font-size:10px;font-weight:900;letter-spacing:.17em}.gallery-viewer-brand b{padding-left:12px;border-left:1px solid rgba(255,255,255,.18);color:#e8eff0;font-size:12px;letter-spacing:.02em}.gallery-viewer-tools{display:flex;align-items:center;gap:16px}.gallery-viewer-count{display:flex;align-items:baseline;gap:6px;color:#789097;font-size:11px;font-weight:800;letter-spacing:.08em}.gallery-viewer-count b{color:#fff;font-size:15px}.gallery-viewer-count i{color:#536d75;font-style:normal}.gallery-viewer-top button{display:grid;width:36px;height:36px;place-items:center;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);transition:background .2s,border-color .2s,transform .2s}.gallery-viewer-top button:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.12);transform:rotate(4deg)}.gallery-viewer-top button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.gallery-viewer-stage{height:min(65vh,720px);min-height:280px;background:linear-gradient(135deg,#020b0e,#051419);isolation:isolate}.gallery-viewer-stage:after{content:"";position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 80px rgba(0,0,0,.5);pointer-events:none}.gallery-viewer-stage img{padding:18px;filter:drop-shadow(0 16px 35px rgba(0,0,0,.38))}.gallery-viewer-stage iframe{background:#000}.gallery-viewer-type{position:absolute;z-index:3;top:16px;left:18px;padding:7px 10px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(2,17,22,.72);color:#d9e4e7;font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(8px)}.gallery-viewer-prev,.gallery-viewer-next{display:grid;width:46px;height:46px;place-items:center;border:1px solid rgba(255,255,255,.18);border-radius:50%;background:rgba(3,20,26,.8);box-shadow:0 8px 25px rgba(0,0,0,.28);transition:background .2s,border-color .2s,transform .2s}.gallery-viewer-prev:hover,.gallery-viewer-next:hover{border-color:#ff6c62;background:#dc2626}.gallery-viewer-prev:hover{transform:translateY(-50%) translateX(-2px)}.gallery-viewer-next:hover{transform:translateY(-50%) translateX(2px)}.gallery-viewer-prev svg,.gallery-viewer-next svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gallery-viewer-prev{left:18px}.gallery-viewer-next{right:18px}.gallery-viewer-caption{display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:112px;padding:19px 24px 22px;border-top:1px solid rgba(255,255,255,.09);background:linear-gradient(90deg,#09242d,#071b22)}.gallery-viewer-copy{min-width:0}.gallery-viewer-caption h2{margin:6px 0 0;font-size:clamp(23px,2.3vw,34px)}.gallery-viewer-caption p{margin-top:7px;font-size:13px;line-height:1.55}.gallery-viewer-hint{display:flex;flex:none;gap:20px;color:#789097;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em}.gallery-viewer-hint span{display:flex;align-items:center;gap:5px}.gallery-viewer-hint kbd{min-width:26px;padding:5px 6px;border:1px solid rgba(255,255,255,.15);border-bottom-color:rgba(255,255,255,.28);border-radius:5px;background:rgba(255,255,255,.06);color:#c8d5d8;font:700 9px/1 'Outfit',sans-serif;text-align:center}.gallery-viewer button:focus-visible{outline:2px solid #ff6c62;outline-offset:3px}@keyframes gallery-viewer-in{from{opacity:0}to{opacity:1}}@keyframes gallery-panel-in{from{opacity:0;transform:translate(-50%,-48%) scale(.985)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @media(max-width:700px){.gallery-viewer-panel{grid-template-rows:52px minmax(0,1fr) auto;width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;max-height:calc(100vh - 18px);border-radius:13px}.gallery-viewer-top{height:52px;padding:0 9px 0 14px}.gallery-viewer-brand b{display:none}.gallery-viewer-brand span{font-size:9px}.gallery-viewer-tools{gap:10px}.gallery-viewer-stage{height:min(61vh,620px);min-height:230px}.gallery-viewer-stage img{padding:8px}.gallery-viewer-type{top:10px;left:10px}.gallery-viewer-prev,.gallery-viewer-next{width:40px;height:40px}.gallery-viewer-prev{left:9px}.gallery-viewer-next{right:9px}.gallery-viewer-caption{min-height:98px;padding:15px 17px 17px}.gallery-viewer-caption h2{font-size:22px}.gallery-viewer-caption p{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2}.gallery-viewer-hint{display:none}}
@@ -12930,6 +13072,64 @@
   }
 }
 
+/* Let the profile composition be the hero—no surrounding frame or backdrop. */
+.site-shell .management-profile-hero {
+  padding: 0;
+  background: #061c23;
+}
+
+.site-shell .management-profile-hero::before {
+  display: none;
+}
+
+.site-shell .management-profile-hero > .container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-shell .management-profile-back {
+  position: absolute;
+  z-index: 6;
+  top: clamp(18px, 3vw, 34px);
+  left: clamp(18px, 4vw, 64px);
+  margin: 0;
+  background: rgba(3, 24, 31, .52);
+}
+
+.site-shell .management-profile-grid {
+  min-height: calc(100svh - 82px);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (min-width: 701px) {
+  .site-shell .management-profile-grid {
+    min-height: calc(100svh - 82px);
+  }
+
+  .site-shell .management-profile-copy {
+    padding-left: clamp(68px, 7vw, 120px);
+  }
+}
+
+@media (max-width: 700px) {
+  .site-shell .management-profile-hero {
+    padding: 0;
+  }
+
+  .site-shell .management-profile-grid {
+    border-radius: 0;
+  }
+
+  .site-shell .management-profile-back {
+    top: 16px;
+    left: 16px;
+  }
+}
+
 /* Compact phone and narrow-tablet scale. Kept separate to override legacy
    component dimensions without changing any desktop declaration. */
 @media (max-width: 700px) {
@@ -13218,6 +13418,337 @@
 .site-shell .management-profile-page{min-height:calc(100vh - 90px);background:#f3f6f6}.site-shell .management-profile-hero{position:relative;padding:42px 0 100px;background:linear-gradient(180deg,#0b3d4a 0,#0b3d4a 355px,#f3f6f6 355px,#f3f6f6 100%)}.site-shell .management-profile-hero::before{content:"";position:absolute;top:0;right:0;width:42%;height:355px;background:radial-gradient(circle at 70% 15%,rgba(215,25,32,.18),transparent 48%);pointer-events:none}.site-shell .management-profile-back{position:relative;margin-bottom:38px;padding:9px 13px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#d5e3e6;transition:background .2s ease,color .2s ease,border-color .2s ease}.site-shell .management-profile-back:hover,.site-shell .management-profile-back:focus-visible{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.09);color:#fff;outline:0}.site-shell .management-profile-grid{position:relative;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}.site-shell .management-profile-photo{width:100%;aspect-ratio:4/5;margin:0;overflow:hidden;border:0;border-top:5px solid var(--red);border-radius:14px;background:#e8eeed;box-shadow:0 28px 70px rgba(3,30,38,.23)}.site-shell .management-profile-copy{position:relative;max-width:none;min-height:525px;padding:clamp(38px,4.5vw,64px);border:1px solid #dce5e7;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 24px 65px rgba(6,46,59,.12)}.site-shell .management-profile-copy::before{content:"";position:absolute;top:0;right:0;width:105px;height:5px;border-radius:0 14px 0 0;background:var(--red)}.site-shell .management-profile-copy .eyebrow.light{color:var(--red)}.site-shell .management-profile-copy h1{max-width:850px;margin:13px 0 15px;color:var(--ink);font-size:clamp(42px,5vw,68px);line-height:.98;letter-spacing:-.045em}.site-shell .management-profile-role{display:inline-flex;align-items:center;min-height:32px;margin:0;padding:0 13px;border-radius:999px;background:#fff1f1;color:var(--red);font-size:11px;letter-spacing:.13em}.site-shell .management-profile-divider{width:64px;height:3px;margin:32px 0;background:var(--red)}.site-shell .management-profile-copy h2{margin:0 0 17px;color:var(--ink);font-size:21px}.site-shell .management-profile-description{max-width:850px;color:#49636b;font-size:16px;line-height:1.9}.site-shell .management-profile-description::first-line{color:#263f47}.site-shell .management-profile-status{min-height:65vh;display:grid;align-content:center}
 @media(max-width:900px){.site-shell .management-profile-hero{background:linear-gradient(180deg,#0b3d4a 0,#0b3d4a 290px,#f3f6f6 290px)}.site-shell .management-profile-grid{grid-template-columns:minmax(240px,330px) minmax(0,1fr);gap:24px}.site-shell .management-profile-copy{min-height:430px;padding:34px}.site-shell .management-profile-copy h1{font-size:clamp(36px,6vw,52px)}}
 @media(max-width:760px){.site-shell .management-profile-hero{padding:28px 0 65px;background:linear-gradient(180deg,#0b3d4a 0,#0b3d4a 310px,#f3f6f6 310px)}.site-shell .management-profile-back{margin-bottom:24px}.site-shell .management-profile-grid{grid-template-columns:1fr;gap:22px}.site-shell .management-profile-photo{width:min(100%,340px);margin:0 auto}.site-shell .management-profile-copy{min-height:0;padding:28px 23px;border-radius:12px}.site-shell .management-profile-copy h1{font-size:clamp(34px,10vw,48px);line-height:1}.site-shell .management-profile-description{font-size:15px;line-height:1.8}}
+
+/* Refined executive profile: a cohesive editorial layout on every viewport. */
+.site-shell .management-profile-page {
+  overflow: hidden;
+  background: #f4f7f7;
+}
+
+.site-shell .management-profile-hero {
+  position: relative;
+  padding: clamp(34px, 4vw, 54px) 0 clamp(72px, 8vw, 118px);
+  background:
+    radial-gradient(circle at 88% 3%, rgba(231, 34, 45, .2), transparent 27rem),
+    linear-gradient(180deg, #082f3b 0, #082f3b 25rem, #f4f7f7 25rem);
+}
+
+.site-shell .management-profile-hero::before {
+  top: 0;
+  right: -8rem;
+  width: 40rem;
+  height: 24rem;
+  opacity: .8;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 38px 38px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000);
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+
+.site-shell .management-profile-back {
+  min-height: 42px;
+  margin-bottom: clamp(24px, 3vw, 38px);
+  padding: 0 16px;
+  border-color: rgba(255,255,255,.22);
+  background: rgba(255,255,255,.035);
+  color: #e7f0f2;
+  font-size: 12px;
+  letter-spacing: .01em;
+  backdrop-filter: blur(8px);
+}
+
+.site-shell .management-profile-grid {
+  display: grid;
+  grid-template-columns: minmax(290px, 39%) minmax(0, 61%);
+  gap: 0;
+  overflow: hidden;
+  align-items: stretch;
+  border: 1px solid rgba(214, 226, 228, .95);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 30px 80px rgba(3, 35, 44, .16);
+}
+
+.site-shell .management-profile-photo {
+  position: relative;
+  width: 100%;
+  min-height: 620px;
+  aspect-ratio: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(145deg, #edf2f2, #dfe8e9);
+  box-shadow: none;
+}
+
+.site-shell .management-profile-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: linear-gradient(90deg, #e31b2a, #ff5d66);
+}
+
+.site-shell .management-profile-photo img {
+  object-position: 50% 16%;
+}
+
+.site-shell .management-profile-copy {
+  display: flex;
+  min-width: 0;
+  min-height: 620px;
+  padding: 0;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+}
+
+.site-shell .management-profile-copy::before {
+  display: none;
+}
+
+.site-shell .management-profile-intro {
+  position: relative;
+  padding: clamp(42px, 5vw, 72px) clamp(36px, 5.4vw, 80px) clamp(34px, 4vw, 54px);
+  background: linear-gradient(145deg, #fff 0%, #fbfdfd 100%);
+}
+
+.site-shell .management-profile-intro::after {
+  content: "";
+  position: absolute;
+  right: clamp(36px, 5.4vw, 80px);
+  bottom: 0;
+  left: clamp(36px, 5.4vw, 80px);
+  height: 1px;
+  background: #dfe7e9;
+}
+
+.site-shell .management-profile-copy .eyebrow.light {
+  margin: 0 0 16px;
+  color: #d91824;
+  font-size: 11px;
+  letter-spacing: .16em;
+}
+
+.site-shell .management-profile-copy h1 {
+  max-width: 19ch;
+  margin: 0 0 24px;
+  color: #062e3b;
+  font-size: clamp(42px, 4.5vw, 68px);
+  line-height: .96;
+  letter-spacing: -.048em;
+  overflow-wrap: anywhere;
+}
+
+.site-shell .management-profile-role {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid #f5d6d9;
+  background: #fff6f6;
+  color: #cb1521;
+  font-size: 10px;
+  letter-spacing: .14em;
+}
+
+.site-shell .management-profile-body {
+  padding: clamp(34px, 4vw, 52px) clamp(36px, 5.4vw, 80px) clamp(46px, 5vw, 72px);
+}
+
+.site-shell .management-profile-divider {
+  width: 52px;
+  height: 4px;
+  margin: 0 0 25px;
+  border-radius: 99px;
+  background: #df1825;
+}
+
+.site-shell .management-profile-copy h2 {
+  margin-bottom: 16px;
+  color: #123c47;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.site-shell .management-profile-description {
+  max-width: 72ch;
+  margin: 0;
+  color: #49636b;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.site-shell .management-profile-description::first-line {
+  color: inherit;
+}
+
+@media (max-width: 980px) {
+  .site-shell .management-profile-grid {
+    grid-template-columns: minmax(255px, 37%) minmax(0, 63%);
+  }
+
+  .site-shell .management-profile-photo,
+  .site-shell .management-profile-copy {
+    min-height: 560px;
+  }
+
+  .site-shell .management-profile-intro {
+    padding: 40px 34px 34px;
+  }
+
+  .site-shell .management-profile-intro::after {
+    right: 34px;
+    left: 34px;
+  }
+
+  .site-shell .management-profile-body {
+    padding: 34px;
+  }
+
+  .site-shell .management-profile-copy h1 {
+    font-size: clamp(36px, 5.2vw, 50px);
+  }
+}
+
+@media (max-width: 720px) {
+  .site-shell .management-profile-hero {
+    padding: 22px 0 60px;
+    background:
+      radial-gradient(circle at 90% 0, rgba(231,34,45,.19), transparent 17rem),
+      linear-gradient(180deg, #082f3b 0, #082f3b 13.5rem, #f4f7f7 13.5rem);
+  }
+
+  .site-shell .management-profile-hero::before {
+    width: 25rem;
+    height: 14rem;
+    background-size: 28px 28px;
+  }
+
+  .site-shell .management-profile-back {
+    min-height: 40px;
+    margin-bottom: 20px;
+    padding: 0 14px;
+  }
+
+  .site-shell .management-profile-grid {
+    grid-template-columns: 1fr;
+    border-radius: 18px;
+    box-shadow: 0 22px 52px rgba(3, 35, 44, .16);
+  }
+
+  .site-shell .management-profile-photo {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 1 / 1.08;
+  }
+
+  .site-shell .management-profile-copy {
+    min-height: 0;
+  }
+
+  .site-shell .management-profile-intro {
+    padding: 30px 24px 28px;
+  }
+
+  .site-shell .management-profile-intro::after {
+    right: 24px;
+    left: 24px;
+  }
+
+  .site-shell .management-profile-copy .eyebrow.light {
+    margin-bottom: 13px;
+    font-size: 10px;
+  }
+
+  .site-shell .management-profile-copy h1 {
+    max-width: 100%;
+    margin-bottom: 20px;
+    font-size: clamp(34px, 11.5vw, 48px);
+    line-height: .98;
+    letter-spacing: -.042em;
+  }
+
+  .site-shell .management-profile-role {
+    min-height: 32px;
+    max-width: 100%;
+    padding: 8px 12px;
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  .site-shell .management-profile-body {
+    padding: 28px 24px 36px;
+  }
+
+  .site-shell .management-profile-divider {
+    width: 44px;
+    height: 3px;
+    margin-bottom: 21px;
+  }
+
+  .site-shell .management-profile-copy h2 {
+    margin-bottom: 13px;
+    font-size: 20px;
+  }
+
+  .site-shell .management-profile-description {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+}
+
+/* Curated transparent portraits need no masking or colour-key processing. */
+@media (min-width: 701px) {
+  .site-shell .management-profile-photo.has-transparent-portrait {
+    background: linear-gradient(90deg, #04171d 0%, #061c23 36%, #17343c 62%, #40575e 100%);
+  }
+
+  .site-shell .management-profile-photo.has-transparent-portrait img {
+    right: clamp(22px, 4vw, 76px);
+    bottom: 0;
+    width: 57%;
+    height: 96%;
+    object-fit: contain;
+    object-position: right bottom;
+    opacity: 1;
+    mix-blend-mode: normal;
+    filter: brightness(1.04) saturate(1.02) contrast(1.02) drop-shadow(-22px 18px 38px rgba(0,0,0,.2));
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .site-shell .management-profile-photo.has-transparent-portrait::before {
+    background:
+      linear-gradient(90deg, rgba(2,15,20,.99) 0%, rgba(3,20,26,.95) 39%, rgba(4,24,31,.5) 53%, transparent 68%),
+      linear-gradient(180deg, transparent 74%, rgba(1,12,16,.18));
+  }
+}
+
+@media (max-width: 390px) {
+  .site-shell .management-profile-grid {
+    border-radius: 15px;
+  }
+
+  .site-shell .management-profile-intro,
+  .site-shell .management-profile-body {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .site-shell .management-profile-intro::after {
+    right: 20px;
+    left: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell .management-profile-back {
+    transition: none;
+  }
+}
 /* Product specifications */
 .product-specifications-page { background: #f5f7f8; }
 .product-specifications-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, .75fr); gap: 24px; margin-top: 36px; }
@@ -13243,3 +13774,693 @@
 .specification-preview-footer { display: flex; justify-content: flex-end; padding: 13px 22px; border-top: 1px solid #dce3e6; }
 .specification-preview-footer a { display: inline-flex; align-items: center; gap: 9px; padding: 11px 16px; border-radius: 8px; background: #062e3b; color: #fff; font-size: 13px; font-weight: 800; }
 @media (max-width: 600px) { .specification-preview-overlay { padding: 0; } .specification-preview-dialog { width: 100vw; height: 100dvh; border-radius: 0; } .specification-preview-header { padding: 14px 16px; } .specification-preview-footer { padding: 10px 16px; } }
+
+/* Editorial leadership profile inspired by a portrait-led magazine layout. */
+.site-shell .management-profile-page {
+  overflow: hidden;
+  background: #f2f5f5;
+}
+
+.site-shell .management-profile-hero {
+  position: relative;
+  padding: 34px 0 72px;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(217, 24, 36, .14), transparent 25rem),
+    #062e3b;
+}
+
+.site-shell .management-profile-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  opacity: .45;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+}
+
+.site-shell .management-profile-back {
+  position: relative;
+  z-index: 2;
+  min-height: 40px;
+  margin-bottom: 24px;
+  padding: 0 15px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 999px;
+  background: rgba(255,255,255,.035);
+  color: #edf4f5;
+  backdrop-filter: blur(8px);
+}
+
+.site-shell .management-profile-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: min(680px, calc(100vh - 175px));
+  overflow: hidden;
+  grid-template-columns: minmax(330px, 42%) minmax(0, 58%);
+  gap: 0;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 3px;
+  background: #071d24;
+  box-shadow: 0 32px 82px rgba(0, 12, 17, .36);
+}
+
+.site-shell .management-profile-copy {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(44px, 5vw, 72px) clamp(34px, 4.4vw, 64px);
+  justify-content: center;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(105deg, rgba(3,18,23,.99) 0%, rgba(5,29,37,.97) 72%, rgba(5,29,37,.88) 100%);
+  color: #fff;
+  box-shadow: none;
+}
+
+.site-shell .management-profile-copy::before {
+  content: "";
+  position: absolute;
+  top: clamp(44px, 5vw, 72px);
+  bottom: clamp(44px, 5vw, 72px);
+  left: 0;
+  display: block;
+  width: 4px;
+  height: auto;
+  border-radius: 0;
+  background: #de1825;
+}
+
+.site-shell .management-profile-intro {
+  padding: 0;
+  background: transparent;
+}
+
+.site-shell .management-profile-intro::after {
+  display: none;
+}
+
+.site-shell .management-profile-copy .eyebrow.light {
+  margin: 0 0 30px;
+  color: #f2b1b5;
+  font-size: 11px;
+  letter-spacing: .2em;
+}
+
+.site-shell .management-profile-copy h1 {
+  max-width: 9.5ch;
+  margin: 0 0 30px;
+  color: #fff;
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-size: clamp(48px, 5.2vw, 78px);
+  font-weight: 400;
+  line-height: .94;
+  letter-spacing: -.055em;
+  overflow-wrap: normal;
+}
+
+.site-shell .management-profile-role {
+  display: block;
+  min-height: 0;
+  max-width: 17ch;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-size: clamp(20px, 2.1vw, 29px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  text-transform: none;
+}
+
+.site-shell .management-profile-body {
+  padding: 0;
+}
+
+.site-shell .management-profile-description {
+  max-width: 29ch;
+  margin: 32px 0 0;
+  color: #d4e0e2;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.site-shell .management-profile-photo {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  aspect-ratio: auto;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #c8d1d2;
+  box-shadow: none;
+}
+
+.site-shell .management-profile-photo::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5,29,37,.48) 0%, transparent 27%),
+    linear-gradient(180deg, transparent 58%, rgba(1,12,16,.4) 100%);
+  pointer-events: none;
+}
+
+.site-shell .management-profile-photo::after {
+  display: none;
+}
+
+.site-shell .management-profile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 14%;
+  filter: saturate(.82) contrast(1.04);
+}
+
+.site-shell .management-profile-photo figcaption {
+  position: absolute;
+  z-index: 2;
+  right: 28px;
+  bottom: 27px;
+  color: rgba(255,255,255,.88);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.site-shell .management-profile-vertical {
+  position: absolute;
+  z-index: 4;
+  top: 40px;
+  right: 25px;
+  color: rgba(255,255,255,.76);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.site-shell .management-profile-details {
+  padding: clamp(62px, 8vw, 110px) 0;
+  background: #f2f5f5;
+}
+
+.site-shell .management-profile-details-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, .75fr) minmax(0, 1.55fr);
+  gap: clamp(46px, 8vw, 120px);
+  align-items: start;
+}
+
+.site-shell .management-profile-details header {
+  position: sticky;
+  top: 120px;
+  padding-top: 23px;
+  border-top: 4px solid #de1825;
+}
+
+.site-shell .management-profile-details h2 {
+  max-width: 9ch;
+  margin: 14px 0 0;
+  color: #062e3b;
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+
+.site-shell .management-profile-biography {
+  padding-top: 16px;
+}
+
+.site-shell .management-profile-biography p {
+  margin: 0;
+  color: #405c65;
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+.site-shell .management-profile-biography p + p {
+  margin-top: 28px;
+}
+
+@media (max-width: 900px) {
+  .site-shell .management-profile-grid {
+    grid-template-columns: minmax(300px, 44%) minmax(0, 56%);
+  }
+
+  .site-shell .management-profile-copy {
+    padding: 44px 32px;
+  }
+
+  .site-shell .management-profile-copy h1 {
+    font-size: clamp(43px, 6vw, 60px);
+  }
+
+  .site-shell .management-profile-description {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-shell .management-profile-hero {
+    padding: 20px 0 42px;
+  }
+
+  .site-shell .management-profile-back {
+    margin-bottom: 18px;
+  }
+
+  .site-shell .management-profile-grid {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    border-radius: 2px;
+  }
+
+  .site-shell .management-profile-photo {
+    order: 1;
+    min-height: 0;
+    aspect-ratio: 4 / 4.6;
+  }
+
+  .site-shell .management-profile-photo::before {
+    background: linear-gradient(180deg, transparent 55%, rgba(1,14,18,.62) 100%);
+  }
+
+  .site-shell .management-profile-copy {
+    order: 2;
+    padding: 34px 25px 40px;
+  }
+
+  .site-shell .management-profile-copy::before {
+    top: 34px;
+    bottom: 40px;
+    width: 3px;
+  }
+
+  .site-shell .management-profile-copy .eyebrow.light {
+    margin-bottom: 20px;
+    font-size: 10px;
+  }
+
+  .site-shell .management-profile-copy h1 {
+    max-width: 100%;
+    margin-bottom: 20px;
+    font-size: clamp(43px, 13.5vw, 62px);
+    line-height: .96;
+    overflow-wrap: anywhere;
+  }
+
+  .site-shell .management-profile-role {
+    max-width: 100%;
+    font-size: 22px;
+  }
+
+  .site-shell .management-profile-description {
+    max-width: 100%;
+    margin-top: 26px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .site-shell .management-profile-photo figcaption {
+    right: 20px;
+    bottom: 18px;
+  }
+
+  .site-shell .management-profile-vertical {
+    top: 22px;
+    right: 17px;
+    font-size: 9px;
+  }
+
+  .site-shell .management-profile-details {
+    padding: 54px 0 70px;
+  }
+
+  .site-shell .management-profile-details-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .site-shell .management-profile-details header {
+    position: static;
+    padding-top: 18px;
+  }
+
+  .site-shell .management-profile-details h2 {
+    max-width: none;
+    font-size: 39px;
+  }
+
+  .site-shell .management-profile-biography {
+    padding-top: 0;
+  }
+
+  .site-shell .management-profile-biography p {
+    font-size: 15.5px;
+    line-height: 1.78;
+  }
+}
+
+@media (max-width: 390px) {
+  .site-shell .management-profile-copy {
+    padding-right: 21px;
+    padding-left: 21px;
+  }
+}
+
+/* Full-bleed hero portrait with protected text contrast. */
+@media (min-width: 701px) {
+  .site-shell .management-profile-grid {
+    display: grid;
+    min-height: min(740px, calc(100vh - 175px));
+    grid-template-columns: 1fr;
+    isolation: isolate;
+  }
+
+  .site-shell .management-profile-photo {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: linear-gradient(90deg, #061c23 0 40%, #eef1f1 40% 100%);
+  }
+
+  .site-shell .management-profile-photo::before {
+    z-index: 2;
+    background:
+      linear-gradient(90deg, rgba(3,18,23,.99) 0%, rgba(4,24,31,.98) 38%, rgba(4,24,31,.86) 46%, rgba(4,24,31,.3) 58%, rgba(4,24,31,0) 70%),
+      linear-gradient(180deg, rgba(2,16,21,.08), transparent 62%, rgba(1,12,16,.46));
+  }
+
+  .site-shell .management-profile-photo img {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 64%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 16%;
+  }
+
+  .site-shell .management-profile-copy {
+    z-index: 3;
+    width: min(48%, 590px);
+    min-height: inherit;
+    padding-right: clamp(34px, 3vw, 50px);
+    background: transparent;
+  }
+
+  .site-shell .management-profile-copy h1 {
+    max-width: 9ch;
+    font-size: clamp(46px, 4.25vw, 66px);
+  }
+
+  .site-shell .management-profile-vertical,
+  .site-shell .management-profile-photo figcaption {
+    z-index: 4;
+  }
+}
+
+/* Final profile hero composition: edge-to-edge canvas and uncropped portrait. */
+.site-shell .management-profile-hero {
+  padding: 0;
+  background: #061c23;
+}
+
+.site-shell .management-profile-hero::before {
+  display: none;
+}
+
+.site-shell .management-profile-hero > .container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-shell .management-profile-back {
+  position: absolute;
+  z-index: 8;
+  top: 24px;
+  left: clamp(18px, 3.5vw, 60px);
+  margin: 0;
+  background: rgba(3, 24, 31, .58);
+  backdrop-filter: blur(10px);
+}
+
+.site-shell .management-profile-grid {
+  min-height: calc(100svh - 82px);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (min-width: 701px) {
+  .site-shell .management-profile-grid {
+    min-height: calc(100svh - 82px);
+  }
+
+  .site-shell .management-profile-copy {
+    width: min(46%, 590px);
+    min-height: calc(100svh - 82px);
+    padding: 88px clamp(34px, 3vw, 50px) 54px clamp(60px, 6vw, 108px);
+  }
+
+  .site-shell .management-profile-photo img {
+    right: clamp(20px, 3vw, 52px);
+    bottom: 0;
+    width: 58%;
+    height: 92%;
+    object-fit: contain;
+    object-position: right bottom;
+    filter: saturate(.88) contrast(1.02);
+  }
+
+  .site-shell .management-profile-photo::before {
+    background:
+      linear-gradient(90deg, rgba(3,18,23,.99) 0%, rgba(4,24,31,.98) 38%, rgba(4,24,31,.84) 47%, rgba(4,24,31,.22) 59%, rgba(4,24,31,0) 70%),
+      linear-gradient(180deg, transparent 72%, rgba(1,12,16,.28));
+  }
+}
+
+@media (max-width: 700px) {
+  .site-shell .management-profile-hero {
+    padding: 0;
+  }
+
+  .site-shell .management-profile-grid {
+    min-height: 0;
+    border-radius: 0;
+  }
+
+  .site-shell .management-profile-back {
+    top: 16px;
+    left: 16px;
+  }
+}
+
+/* Final desktop treatment: larger type and a portrait blended into the canvas. */
+@media (min-width: 701px) {
+  .site-shell .management-profile-photo {
+    background:
+      linear-gradient(90deg, #04171d 0%, #061c23 34%, #1b353d 52%, #526970 73%, #344d55 100%);
+  }
+
+  .site-shell .management-profile-photo img {
+    right: clamp(18px, 2.5vw, 44px);
+    width: 60%;
+    height: 94%;
+    opacity: 1;
+    mix-blend-mode: normal;
+    filter: brightness(1.08) saturate(1.02) contrast(1.02);
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 0%, rgba(0,0,0,.3) 10%, #000 24%, #000 83%, rgba(0,0,0,.42) 92%, transparent 100%),
+      linear-gradient(180deg, transparent 0%, #000 10%, #000 89%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(90deg, transparent 0%, rgba(0,0,0,.3) 10%, #000 24%, #000 83%, rgba(0,0,0,.42) 92%, transparent 100%),
+      linear-gradient(180deg, transparent 0%, #000 10%, #000 89%, transparent 100%);
+    mask-composite: intersect;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  .site-shell .management-profile-photo::before {
+    background:
+      linear-gradient(90deg, rgba(2,15,20,.99) 0%, rgba(3,20,26,.96) 38%, rgba(4,24,31,.7) 49%, rgba(4,24,31,.2) 58%, transparent 68%),
+      linear-gradient(180deg, transparent 78%, rgba(1,12,16,.1));
+  }
+
+  .site-shell .management-profile-vertical,
+  .site-shell .management-profile-photo figcaption {
+    color: rgba(255,255,255,.82);
+    text-shadow: 0 1px 3px rgba(0,0,0,.28);
+  }
+
+  .site-shell .management-profile-copy {
+    width: min(56%, 820px);
+  }
+
+  .site-shell .management-profile-copy .eyebrow.light {
+    font-size: 13px;
+    letter-spacing: .19em;
+  }
+
+  .site-shell .management-profile-copy h1 {
+    max-width: 10.5ch;
+    font-size: clamp(64px, 6vw, 108px);
+    line-height: .9;
+    letter-spacing: -.035em;
+  }
+
+  .site-shell .management-profile-role {
+    max-width: 19ch;
+    font-size: clamp(26px, 2.25vw, 34px);
+  }
+
+  .site-shell .management-profile-description {
+    max-width: 34ch;
+    margin-top: 36px;
+    font-size: clamp(17px, 1.2vw, 19px);
+    line-height: 1.65;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-shell .management-profile-copy h1 {
+    font-size: clamp(46px, 14.5vw, 68px);
+    line-height: .92;
+    letter-spacing: -.03em;
+  }
+}
+
+/* Management directory photos always show the complete uploaded frame. */
+.site-shell .management-team-section .team-member-photo {
+  aspect-ratio: 1 / 1.12;
+  background: #fff;
+}
+
+.site-shell .management-team-section .team-member-photo img {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: contain;
+  object-position: center center;
+  background: #fff;
+  transform: none !important;
+}
+
+/* Profile navigation reveal: calm editorial motion with a short stagger. */
+@keyframes managementProfileCopyIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-34px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes managementProfilePortraitIn {
+  from {
+    opacity: 0;
+    transform: translate3d(48px, 16px, 0) scale(.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes managementProfileRuleIn {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes managementProfileFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.site-shell .management-profile-back {
+  animation: managementProfileCopyIn .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.site-shell .management-profile-copy::before {
+  transform-origin: top;
+  animation: managementProfileRuleIn .7s cubic-bezier(.22, 1, .36, 1) .08s both;
+}
+
+.site-shell .management-profile-copy .eyebrow.light,
+.site-shell .management-profile-copy h1,
+.site-shell .management-profile-role,
+.site-shell .management-profile-description {
+  animation: managementProfileCopyIn .72s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.site-shell .management-profile-copy .eyebrow.light { animation-delay: .08s; }
+.site-shell .management-profile-copy h1 { animation-delay: .14s; }
+.site-shell .management-profile-role { animation-delay: .21s; }
+.site-shell .management-profile-description { animation-delay: .29s; }
+
+.site-shell .management-profile-photo img,
+.site-shell .management-profile-photo > span {
+  animation: managementProfilePortraitIn .9s cubic-bezier(.16, 1, .3, 1) .1s both;
+}
+
+.site-shell .management-profile-photo figcaption,
+.site-shell .management-profile-vertical {
+  animation: managementProfileFadeIn .6s ease .58s both;
+}
+
+@media (max-width: 700px) {
+  .site-shell .management-profile-photo img,
+  .site-shell .management-profile-photo > span {
+    animation-duration: .72s;
+    animation-delay: .04s;
+  }
+
+  .site-shell .management-profile-copy .eyebrow.light { animation-delay: .04s; }
+  .site-shell .management-profile-copy h1 { animation-delay: .1s; }
+  .site-shell .management-profile-role { animation-delay: .16s; }
+  .site-shell .management-profile-description { animation-delay: .22s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell .management-profile-back,
+  .site-shell .management-profile-copy::before,
+  .site-shell .management-profile-copy .eyebrow.light,
+  .site-shell .management-profile-copy h1,
+  .site-shell .management-profile-role,
+  .site-shell .management-profile-description,
+  .site-shell .management-profile-photo img,
+  .site-shell .management-profile-photo > span,
+  .site-shell .management-profile-photo figcaption,
+  .site-shell .management-profile-vertical {
+    animation: none !important;
+  }
+}

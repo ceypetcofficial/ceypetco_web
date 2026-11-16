@@ -22,10 +22,20 @@ const getApiOrigin = () =>
     .replace(/\/+$/, "")
     .replace(/\/api$/, "");
 
+const curatedProfilePhotos = {
+  "3BA78106-A40D-436A-8F9F-9DEF36503B8F": "/images/leadership/chairman-transparent.png",
+  "B8249848-9AC2-43F0-B073-525F33DD2005": "/images/leadership/mayura-transparent.png",
+  "5262E8D0-D480-432C-9468-5EF36852916E": "/images/leadership/garusinghe-transparent.png",
+  "B2200EB3-6497-49C5-9649-DEEE709BCE23": "/images/leadership/bandara-transparent.png",
+  "FD6AD157-EF7C-4416-A8D7-2F176B6E682D": "/images/leadership/chandana-transparent.png",
+  "ED872963-2C61-4299-BCFE-68DE67DCF409": "/images/leadership/priyantha-transparent.png",
+};
+
 const emptyForm = {
   name: "",
   role: "",
   photo: "",
+  profilePhoto: "",
   description: "",
   order: 0,
   status: "published",
@@ -42,8 +52,9 @@ const TeamMembersManagement = () => {
   const [saving, setSaving] = useState(false);
   const [showDelete, setShowDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
-  const [uploading, setUploading] = useState(false);
+  const [uploadingField, setUploadingField] = useState("");
   const photoInputRef = useRef(null);
+  const profilePhotoInputRef = useRef(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -80,6 +91,7 @@ const TeamMembersManagement = () => {
       name: item.name || "",
       role: item.role || "",
       photo: item.photo || "",
+      profilePhoto: item.profilePhoto || curatedProfilePhotos[item._id] || "",
       description: item.description || "",
       order: item.order ?? 0,
       status: item.status || "published",
@@ -89,7 +101,7 @@ const TeamMembersManagement = () => {
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
-  const handleUpload = async (e) => {
+  const handleUpload = async (e, field = "photo") => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
     if (!file.type.startsWith("image/")) {
@@ -102,7 +114,7 @@ const TeamMembersManagement = () => {
       e.target.value = "";
       return;
     }
-    setUploading(true);
+    setUploadingField(field);
     try {
       const fd = new FormData();
       fd.append("image", file);
@@ -111,13 +123,14 @@ const TeamMembersManagement = () => {
         res.data.data.url && res.data.data.url.startsWith("http")
           ? res.data.data.url
           : `${getApiOrigin()}${res.data.data.url}`;
-      setForm((f) => ({ ...f, photo: fullUrl }));
-      toast.success("Photo uploaded");
+      setForm((f) => ({ ...f, [field]: fullUrl }));
+      toast.success(field === "profilePhoto" ? "Profile cutout uploaded" : "Management photo uploaded");
     } catch (err) {
-      toast.error(err.response?.data?.message || "Upload failed");
+      toast.error(err.response?.data?.message || err.message || "Upload failed");
     } finally {
-      setUploading(false);
-      if (photoInputRef.current) photoInputRef.current.value = "";
+      setUploadingField("");
+      const inputRef = field === "profilePhoto" ? profilePhotoInputRef : photoInputRef;
+      if (inputRef.current) inputRef.current.value = "";
     }
   };
 
@@ -331,42 +344,78 @@ const TeamMembersManagement = () => {
         title={editing ? "Edit Team Member" : "New Team Member"}
       >
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="flex items-center gap-4">
-            {form.photo ? (
-              <img
-                src={displayImageUrl(form.photo)}
-                alt="preview"
-                className="w-16 h-16 rounded-xl object-cover border border-slate-200"
-              />
-            ) : (
-              <div className="w-16 h-16 rounded-xl bg-slate-100 flex items-center justify-center">
-                <User className="w-7 h-7 text-slate-400" />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <div className="mb-3 flex h-40 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white">
+                {form.photo ? (
+                  <img
+                    src={displayImageUrl(form.photo)}
+                    alt="Management page preview"
+                    className="h-full w-full object-contain object-bottom"
+                  />
+                ) : (
+                  <User className="h-9 w-9 text-slate-300" />
+                )}
               </div>
-            )}
-            <div className="flex-1">
+              <p className="text-xs font-extrabold uppercase tracking-wide text-[#092f3b]">
+                Management page photo
+              </p>
+              <p className="mt-1 min-h-8 text-[11px] leading-4 text-slate-500">
+                Upload the regular photo with its original background. The full image is shown without cropping.
+              </p>
               <button
                 type="button"
                 onClick={() => photoInputRef.current?.click()}
-                disabled={uploading}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 text-sm font-semibold text-[#092f3b] hover:bg-slate-50 transition-colors disabled:opacity-50"
+                disabled={Boolean(uploadingField)}
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-[#092f3b] transition-colors hover:bg-slate-100 disabled:opacity-50"
               >
-                {uploading ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <ImagePlus className="w-4 h-4" />
-                )}
-                {uploading ? "Uploading..." : "Upload photo"}
+                {uploadingField === "photo" ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />}
+                {uploadingField === "photo" ? "Uploading..." : "Upload background photo"}
               </button>
-              {form.photo && (
-                <p className="text-xs text-[#66767d] mt-1.5 truncate">
-                  {form.photo}
-                </p>
-              )}
               <input
                 ref={photoInputRef}
                 type="file"
                 accept="image/*"
-                onChange={handleUpload}
+                onChange={(event) => handleUpload(event, "photo")}
+                className="hidden"
+              />
+            </div>
+
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <div
+                className="mb-3 flex h-40 items-center justify-center overflow-hidden rounded-lg border border-slate-200"
+                style={{ backgroundColor: "#e9eef0", backgroundImage: "linear-gradient(45deg,#d8e0e2 25%,transparent 25%),linear-gradient(-45deg,#d8e0e2 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#d8e0e2 75%),linear-gradient(-45deg,transparent 75%,#d8e0e2 75%)", backgroundSize: "20px 20px", backgroundPosition: "0 0,0 10px,10px -10px,-10px 0" }}
+              >
+                {form.profilePhoto ? (
+                  <img
+                    src={displayImageUrl(form.profilePhoto)}
+                    alt="Transparent profile cutout preview"
+                    className="h-full w-full object-contain object-bottom"
+                  />
+                ) : (
+                  <User className="h-9 w-9 text-slate-400" />
+                )}
+              </div>
+              <p className="text-xs font-extrabold uppercase tracking-wide text-[#092f3b]">
+                Profile hero cutout
+              </p>
+              <p className="mt-1 min-h-8 text-[11px] leading-4 text-slate-500">
+                Upload a transparent PNG with the complete person visible. This is used only in the profile hero.
+              </p>
+              <button
+                type="button"
+                onClick={() => profilePhotoInputRef.current?.click()}
+                disabled={Boolean(uploadingField)}
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#092f3b] px-3 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#0d4352] disabled:opacity-50"
+              >
+                {uploadingField === "profilePhoto" ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />}
+                {uploadingField === "profilePhoto" ? "Uploading..." : "Upload transparent PNG"}
+              </button>
+              <input
+                ref={profilePhotoInputRef}
+                type="file"
+                accept="image/png,image/webp"
+                onChange={(event) => handleUpload(event, "profilePhoto")}
                 className="hidden"
               />
             </div>
@@ -401,12 +450,21 @@ const TeamMembersManagement = () => {
             />
           </Field>
 
-          <Field label="Photo URL" hint="Or use the upload button above.">
+          <Field label="Management page photo URL" hint="Regular photo used in the management team directory.">
             <input
               className={inputClass}
               value={form.photo}
               onChange={set("photo")}
               placeholder="https://..."
+            />
+          </Field>
+
+          <Field label="Profile hero cutout URL" hint="Transparent PNG or WebP used in the individual profile hero.">
+            <input
+              className={inputClass}
+              value={form.profilePhoto}
+              onChange={set("profilePhoto")}
+              placeholder="https://.../transparent-portrait.png"
             />
           </Field>
 

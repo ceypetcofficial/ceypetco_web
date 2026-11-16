@@ -4,7 +4,7 @@ const createCrudController = require("./crudController");
 const crud = createCrudController(ManagementTeamMember, {
   searchFields: ["name", "role"],
   sortBy: "order",
-  assetFields: [{ field: "photo" }],
+  assetFields: [{ field: "photo" }, { field: "profilePhoto" }],
 });
 
 const getPublished = async (req, res, next) => {

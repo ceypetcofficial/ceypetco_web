@@ -21,6 +21,28 @@ import HistoricalPricesPage from './components/HistoricalPricesPage.jsx';
 import ManagedPage, { ManagedSections } from './components/ManagedPage.jsx';
 import GalleryPage from './components/GalleryPage.jsx';
 
+const leadershipPortraits = {
+  '3BA78106-A40D-436A-8F9F-9DEF36503B8F': '/images/leadership/chairman-transparent.png',
+  'B8249848-9AC2-43F0-B073-525F33DD2005': '/images/leadership/mayura-transparent.png',
+  '5262E8D0-D480-432C-9468-5EF36852916E': '/images/leadership/garusinghe-transparent.png',
+  'B2200EB3-6497-49C5-9649-DEEE709BCE23': '/images/leadership/bandara-transparent.png',
+  'FD6AD157-EF7C-4416-A8D7-2F176B6E682D': '/images/leadership/chandana-transparent.png',
+  'ED872963-2C61-4299-BCFE-68DE67DCF409': '/images/leadership/priyantha-transparent.png',
+};
+
+const managementProfileSlug = (name = '') => String(name)
+  .normalize('NFKD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-+|-+$/g, '');
+
+const managementProfilePath = (member) =>
+  `/management-team/${managementProfileSlug(member?.name) || member?._id}`;
+
+const isManagementMemberId = (value = '') =>
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
+
 const uploadedDocumentDownloadUrl = (documentUrl, documentName) => {
   const displayedUrl = displayImageUrl(documentUrl);
   if (!displayedUrl || !documentName) return displayedUrl;
@@ -1293,9 +1315,10 @@ function ManagementTeam() {
     rows.push(leaders.slice(i, i + 2));
   }
 
-  const renderPhoto = (member) =>
-    member.photo ? (
-      <img src={displayImageUrl(member.photo)} alt={member.name} />
+  const renderPhoto = (member) => {
+    const portrait = displayImageUrl(member.photo);
+    return portrait ? (
+      <img src={portrait} alt={member.name} />
     ) : (
       <span className="leader-photo-fallback">
         {member.name
@@ -1306,6 +1329,7 @@ function ManagementTeam() {
           .toUpperCase()}
       </span>
     );
+  };
 
   return (
     <section className="content-section management-team-section">
@@ -1363,7 +1387,7 @@ function ManagementTeam() {
                     <figure className="team-member-portrait" key={member._id}>
                       <a
                         className="team-member-photo-link"
-                        href={`/management-team/${member._id}`}
+                        href={managementProfilePath(member)}
                         aria-label={`View ${member.name}'s profile`}
                       >
                         <div className="team-member-photo">
@@ -1384,7 +1408,7 @@ function ManagementTeam() {
                       </p>
                       <a
                         className="team-member-more"
-                        href={`/management-team/${member._id}`}
+                        href={managementProfilePath(member)}
                       >
                         {t('seeMore')} <Icon name="arrow" size={15} />
                       </a>
@@ -1408,17 +1432,48 @@ function ManagementTeamProfile({ memberId }) {
 
   useEffect(() => {
     let cancelled = false;
-    api
-      .get(`/admin/team-members/active/${memberId}`)
-      .then((res) => {
-        if (!cancelled) setMember(res.data?.data || null);
-      })
-      .catch(() => {
-        if (!cancelled) setNotFound(true);
-      })
-      .finally(() => {
+    const loadMember = async () => {
+      setLoading(true);
+      setNotFound(false);
+      try {
+        let selectedMember = null;
+
+        if (isManagementMemberId(memberId)) {
+          const res = await api.get(`/admin/team-members/active/${memberId}`);
+          selectedMember = res.data?.data || null;
+        } else {
+          const res = await api.get('/admin/team-members/active', {
+            params: { limit: 200 },
+          });
+          const members = res.data?.data || [];
+          selectedMember = members.find(
+            (item) => managementProfileSlug(item.name) === memberId.toLowerCase(),
+          ) || null;
+        }
+
+        if (!selectedMember) throw new Error('Management profile not found');
+        if (cancelled) return;
+
+        setMember(selectedMember);
+        const canonicalPath = managementProfilePath(selectedMember);
+        if (window.location.pathname !== canonicalPath) {
+          window.history.replaceState(
+            window.history.state,
+            '',
+            `${canonicalPath}${window.location.search}${window.location.hash}`,
+          );
+        }
+      } catch {
+        if (!cancelled) {
+          setMember(null);
+          setNotFound(true);
+        }
+      } finally {
         if (!cancelled) setLoading(false);
-      });
+      }
+    };
+
+    loadMember();
     return () => {
       cancelled = true;
     };
@@ -1444,6 +1499,19 @@ function ManagementTeamProfile({ memberId }) {
     );
   }
 
+  const profileParagraphs = String(
+    member.description || 'Leadership profile details are being prepared'
+  )
+    .split(/\n{2,}/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+  const profileIntroduction = profileParagraphs[0];
+  const profileDetails = profileParagraphs.slice(1);
+  const uploadedProfilePortrait = displayImageUrl(member.profilePhoto);
+  const curatedPortrait = uploadedProfilePortrait || leadershipPortraits[member._id];
+  const hasCuratedPortrait = Boolean(curatedPortrait);
+  const portraitSource = curatedPortrait || displayImageUrl(member.photo);
+
   return (
     <main className="inner-page management-profile-page">
       <section className="management-profile-hero">
@@ -1451,28 +1519,60 @@ function ManagementTeamProfile({ memberId }) {
           <a className="management-profile-back" href="/management">
             <Icon name="arrow" size={16} /> {t('backTeam')}
           </a>
-          <div className="management-profile-grid">
-            <figure className="management-profile-photo">
-              {member.photo ? (
-                <img src={displayImageUrl(member.photo)} alt={member.name} />
+          <div
+            className="management-profile-grid"
+            aria-labelledby="management-profile-name"
+          >
+            <article className="management-profile-copy">
+              <header className="management-profile-intro">
+                <p className="eyebrow light">{t('leadershipLabel')}</p>
+                <h1 id="management-profile-name">{member.name}</h1>
+                {member.role ? (
+                  <p className="management-profile-role">{member.role}</p>
+                ) : null}
+              </header>
+              <div className="management-profile-body">
+                <p className="management-profile-description">
+                  {profileIntroduction}
+                </p>
+              </div>
+            </article>
+            <figure
+              className={`management-profile-photo${hasCuratedPortrait ? ' has-transparent-portrait' : ''}`}
+            >
+              {portraitSource ? (
+                <img
+                  src={portraitSource}
+                  alt={`Portrait of ${member.name}`}
+                  fetchPriority="high"
+                  decoding="async"
+                />
               ) : (
                 <span>{member.name.slice(0, 2).toUpperCase()}</span>
               )}
+              <figcaption>{member.role || t('managementTeam')}</figcaption>
             </figure>
-            <article className="management-profile-copy">
-              <p className="eyebrow light">{t('leadershipLabel')}</p>
-              <h1>{member.name}</h1>
-              <p className="management-profile-role">{member.role}</p>
-              <div className="management-profile-divider" />
-              <h2>{t('professionalProfile')}</h2>
-              <p className="management-profile-description">
-                {member.description ||
-                  'Leadership profile details are being prepared'}
-              </p>
-            </article>
+            <span className="management-profile-vertical" aria-hidden="true">
+              Leadership · Service · National progress
+            </span>
           </div>
         </div>
       </section>
+      {profileDetails.length ? (
+        <section className="management-profile-details">
+          <div className="container management-profile-details-grid">
+            <header>
+              <p className="eyebrow">{t('leadershipLabel')}</p>
+              <h2>{t('professionalProfile')}</h2>
+            </header>
+            <div className="management-profile-biography">
+              {profileDetails.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
     </main>
   );
 }

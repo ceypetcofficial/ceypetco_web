@@ -14,7 +14,7 @@ const schema = {
   "HistoricalPrice": ["seedId", "dateLabel", "kind", "note", "sortKey", "sourceIndex", "status", "year"],
   "HomeService": ["title", "description", "icon", "link", "order", "status"],
   "ManagementContact": ["group", "name", "role", "phone", "email", "order", "status"],
-  "ManagementTeamMember": ["name", "role", "photo", "order", "status", "description"],
+  "ManagementTeamMember": ["name", "role", "photo", "profilePhoto", "order", "status", "description"],
   "MobileApp": ["title", "description", "platform", "appIcon", "downloadUrl", "storeUrl", "order", "featured", "status"],
   "News": ["title", "summary", "content", "featuredImage", "category", "publishedDate", "author", "status", "slug"],
   "Notice": ["title", "slug", "summary", "content", "category", "publishedDate", "status", "document"],
