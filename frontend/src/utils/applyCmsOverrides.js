@@ -6,6 +6,19 @@ const SETTLE_FRAMES = 4;
 
 const stripEditorArtifacts = (node) => {
   if (!node || node.nodeType !== Node.ELEMENT_NODE) return;
+  const colourClass = [...node.classList].find((name) => /^cms-text-colour-(?:[0-9a-f]{6}|inherit)$/i.test(name));
+  if (colourClass) {
+    const colour = colourClass.slice("cms-text-colour-".length);
+    node.style.setProperty("color", colour === "inherit" ? "inherit" : `#${colour}`, "important");
+  }
+  const sizeClass = [...node.classList].find((name) => /^cms-text-size-(?:[0-9]{1,2}|inherit)$/i.test(name));
+  if (sizeClass) {
+    const size = sizeClass.slice("cms-text-size-".length);
+    const pixels = Number(size);
+    if (size === "inherit" || (pixels >= 8 && pixels <= 96)) {
+      node.style.setProperty("font-size", size === "inherit" ? "inherit" : `${pixels}px`, "important");
+    }
+  }
   node.removeAttribute("contenteditable");
   node.removeAttribute("spellcheck");
   for (const attr of [...node.attributes]) {
@@ -23,6 +36,8 @@ DOMPurify.addHook("afterSanitizeAttributes", stripEditorArtifacts);
 const ownedNodes = new WeakMap();
 
 const appliedMarkup = new WeakMap();
+
+const SAFE_TEXT_COLOR = /^#[0-9a-f]{6}$/i;
 
 const sanitize = (html) => DOMPurify.sanitize(html == null ? '' : String(html), {
   FORBID_TAGS: ['script', 'style', 'iframe', 'object', 'embed', 'form', 'base'],
@@ -121,6 +136,9 @@ const applyEntry = (root, entry) => {
     return;
   }
   if (!element || !element.isConnected || isSkipped(element)) return;
+  if (SAFE_TEXT_COLOR.test(entry.styles?.color || "")) {
+    element.style.color = entry.styles.color;
+  }
   const textOnlyHtml = isTextOnlyHtml(next);
   if (!hasForeignElements(element)) {
     if (textOnlyHtml) {

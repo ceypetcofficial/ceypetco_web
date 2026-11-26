@@ -1,5 +1,5 @@
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import sriLankaMap from './assets/sri-lanka-districts.svg?raw';
 import fuelStations from './data/fuelStations.json';
 import lubricantProducts from './data/lubricants.json';
@@ -1733,7 +1733,11 @@ function NewsDetailPage({ newsId }) {
       {item.featuredImage && (
         <div className="container news-detail-feature-wrap">
           <figure className="news-detail-feature">
-            <img src={displayImageUrl(item.featuredImage)} alt={item.title} />
+            <img
+              src={displayImageUrl(item.featuredImage)}
+              alt={item.title}
+              style={{ viewTransitionName: `news-image-${item._id}` }}
+            />
           </figure>
         </div>
       )}
@@ -3025,7 +3029,6 @@ function RefineryPage() {
           ].map((alt, index) => (
             <figure key={gallery[index] || index}>
               {gallery[index] && <img src={galleryImage(gallery[index])} alt={alt} />}
-              <span>0{index + 1}</span>
             </figure>
           ))}
         </div>
@@ -3898,20 +3901,20 @@ function AgroChemicalsPage() {
 }
 
 const oilTypes = [
-  ['Brake Fluid', '#ff0000'],
-  ['Specialty Oil', '#ffd400'],
-  ['Transformer Oil', '#8a8a8a'],
-  ['Industrial Oil', '#11bde3'],
-  ['Tractor Fluid', '#f5f4c7'],
-  ['Transmission Fluid', '#f5a7b7'],
-  ['Gear Oil', '#8c0046'],
-  ['Marine Engine Oil', '#08678a'],
-  ['Gas Fuel Engine Oil', '#99470f'],
-  ['Two Stroke Engine Oil', '#9cff20'],
-  ['Four Stroke Engine Oil', '#008000'],
-  ['Diesel Engine Oil', '#1000ee'],
-  ['Petrol Engine Oil', '#ffa300'],
-  ['Greases', '#70451f'],
+  ['Brake Fluid', '#dc2626'],
+  ['Specialty Oil', '#ea580c'],
+  ['Transformer Oil', '#64748b'],
+  ['Industrial Oil', '#0284c7'],
+  ['Tractor Fluid', '#ca8a04'],
+  ['Transmission Fluid', '#db2777'],
+  ['Gear Oil', '#7c3aed'],
+  ['Marine Engine Oil', '#0f766e'],
+  ['Gas Fuel Engine Oil', '#b45309'],
+  ['Two Stroke Engine Oil', '#16a34a'],
+  ['Four Stroke Engine Oil', '#15803d'],
+  ['Diesel Engine Oil', '#1d4ed8'],
+  ['Petrol Engine Oil', '#f59e0b'],
+  ['Greases', '#78350f'],
 ];
 
 function OilTypesChart() {
@@ -5665,29 +5668,32 @@ function InnerPage({ type, preserveTemplate, managedSections }) {
               ) : (
                 pagedNews.map((item) => (
                   <article key={item._id}>
-                    {item.featuredImage ? (
-                      <div
-                        className="news-image"
-                        style={{
-                          backgroundImage: `url(${displayImageUrl(item.featuredImage)})`,
-                        }}
-                      ></div>
-                    ) : (
-                      <div className="news-image"></div>
-                    )}
-                    <div>
-                      <p className="eyebrow">
-                        {(item.category || 'News')
-                          .replace(/-/g, ' ')
-                          .replace(/\b\w/g, (c) => c.toUpperCase())}
-                      </p>
-                      {item.publishedDate && <time className="media-news-date" dateTime={item.publishedDate}>{new Date(item.publishedDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>}
-                      <h3>{item.title}</h3>
-                      <p className="news-preview">{getNewsPreview(item)}</p>
-                      <a href={`/news/${item._id}`}>
+                    <a className="news-card-link" href={`/news/${item._id}`}>
+                      {item.featuredImage ? (
+                        <div
+                          className="news-image"
+                          style={{
+                            backgroundImage: `url(${displayImageUrl(item.featuredImage)})`,
+                            viewTransitionName: `news-image-${item._id}`,
+                          }}
+                        ></div>
+                      ) : (
+                        <div className="news-image"></div>
+                      )}
+                      <div>
+                        <p className="eyebrow">
+                          {(item.category || 'News')
+                            .replace(/-/g, ' ')
+                            .replace(/\b\w/g, (c) => c.toUpperCase())}
+                        </p>
+                        {item.publishedDate && <time className="media-news-date" dateTime={item.publishedDate}>{new Date(item.publishedDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>}
+                        <h3>{item.title}</h3>
+                        <p className="news-preview">{getNewsPreview(item)}</p>
+                        <span className="news-card-action">
                         Read update <Icon name="arrow" size={16} />
-                      </a>
-                    </div>
+                        </span>
+                      </div>
+                    </a>
                   </article>
                 ))
               )}
@@ -6093,6 +6099,7 @@ function App() {
   // below clears the previous response; without this guard, old overrides can
   // be written into matching headings on the new page.
   const activeManagedPage = managedPagePath === path ? managedPage : null;
+  const managedPageResolved = managedPagePath === path;
   const preserveOriginalTemplate = Boolean(pageData[cleanPath]) || new Set([
     '/', '/about', '/history', '/services', '/products', '/management', '/subsidiaries', '/energy-ministries',
     '/marketing-sales', '/marketing-sales/historical-prices', '/refinery', '/aviation', '/agro-chemicals', '/lubricants',
@@ -6221,7 +6228,7 @@ function App() {
     if (meta && activeManagedPage.seoDescription) meta.setAttribute('content', activeManagedPage.seoDescription);
   }, [activeManagedPage]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!activeManagedPage?.overrides?.length || showOriginalPage) return;
     // Published overrides live in the same nodes React renders. Re-asserting the
     // copy after a commit is safe because a write only happens when the content
@@ -6229,7 +6236,7 @@ function App() {
     applyCmsOverrides(activeManagedPage.overrides);
   });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!activeManagedPage?.overrides?.length) return undefined;
     // Late-mounted template content (deferred images, fonts) is caught by a short
     // settling window. A MutationObserver must not be used here: it re-entered
@@ -6436,12 +6443,28 @@ function App() {
 
     const observer = new IntersectionObserver(
       (entries) => {
+        const visibleNews = [];
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (!entry.isIntersecting) return;
+          if (entry.target.matches('.media-news-page .news-grid article')) {
+            visibleNews.push(entry.target);
+          } else {
             entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
           }
+          observer.unobserve(entry.target);
         });
+        if (visibleNews.length) {
+          visibleNews.sort((a, b) => {
+            const ra = a.getBoundingClientRect();
+            const rb = b.getBoundingClientRect();
+            if (Math.abs(ra.top - rb.top) > 12) return ra.top - rb.top;
+            return ra.left - rb.left;
+          });
+          visibleNews.forEach((card, idx) => {
+            card.style.setProperty('--reveal-delay', `${idx * 130}ms`);
+            card.classList.add('is-visible');
+          });
+        }
       },
       { threshold: 0.12, rootMargin: '0px 0px -45px' },
     );
@@ -6494,12 +6517,28 @@ function App() {
 
     const observer = new IntersectionObserver(
       (entries) => {
+        const visibleNews = [];
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (!entry.isIntersecting) return;
+          if (entry.target.matches('.media-news-page .news-grid article')) {
+            visibleNews.push(entry.target);
+          } else {
             entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
           }
+          observer.unobserve(entry.target);
         });
+        if (visibleNews.length) {
+          visibleNews.sort((a, b) => {
+            const ra = a.getBoundingClientRect();
+            const rb = b.getBoundingClientRect();
+            if (Math.abs(ra.top - rb.top) > 12) return ra.top - rb.top;
+            return ra.left - rb.left;
+          });
+          visibleNews.forEach((card, idx) => {
+            card.style.setProperty('--reveal-delay', `${idx * 130}ms`);
+            card.classList.add('is-visible');
+          });
+        }
       },
       { threshold: 0.12, rootMargin: '0px 0px -45px' },
     );
@@ -6768,7 +6807,11 @@ function App() {
           </nav>
         </div>
       </header>
-      <div className="page-transition-wrapper">
+      <div
+        className="page-transition-wrapper"
+        aria-busy={!showOriginalPage && !managedPageResolved}
+        style={{ visibility: showOriginalPage || managedPageResolved ? 'visible' : 'hidden' }}
+      >
       {activeManagedPage && managedPageHasContent && !preserveOriginalTemplate && !showOriginalPage ? (
         <ManagedPage page={activeManagedPage} />
       ) : cleanPath === '/' ? (
@@ -6989,28 +7032,31 @@ function App() {
                 ) : (
                   news.map((item) => (
                     <article key={item._id}>
-                      {item.featuredImage ? (
-                        <div
-                          className="news-image"
-                          style={{
-                            backgroundImage: `url(${displayImageUrl(item.featuredImage)})`,
-                          }}
-                        ></div>
-                      ) : (
-                        <div className="news-image"></div>
-                      )}
-                      <div>
-                        <p className="eyebrow">
-                          {(item.category || 'News')
-                            .replace(/-/g, ' ')
-                            .replace(/\b\w/g, (c) => c.toUpperCase())}
-                        </p>
-                        <h3>{item.title}</h3>
-                        <p className="news-preview">{getNewsPreview(item)}</p>
-                        <a className="home-news-link" href={`/news/${item._id}`}>
+                      <a className="news-card-link" href={`/news/${item._id}`}>
+                        {item.featuredImage ? (
+                          <div
+                            className="news-image"
+                            style={{
+                              backgroundImage: `url(${displayImageUrl(item.featuredImage)})`,
+                              viewTransitionName: `news-image-${item._id}`,
+                            }}
+                          ></div>
+                        ) : (
+                          <div className="news-image"></div>
+                        )}
+                        <div>
+                          <p className="eyebrow">
+                            {(item.category || 'News')
+                              .replace(/-/g, ' ')
+                              .replace(/\b\w/g, (c) => c.toUpperCase())}
+                          </p>
+                          <h3>{item.title}</h3>
+                          <p className="news-preview">{getNewsPreview(item)}</p>
+                          <span className="news-card-action">
                           Read update <Icon name="arrow" size={16} />
-                        </a>
-                      </div>
+                          </span>
+                        </div>
+                      </a>
                     </article>
                   ))
                 )}

@@ -67,7 +67,10 @@ function HistoricalPricesPage() {
   return (
     <section className="hp-page content-section" aria-labelledby="hp-title">
       <div className="container">
-        <a className="hp-back" href="/marketing-sales">← Back to Marketing &amp; Sales</a>
+        <a className="hp-back" href="/marketing-sales">
+          <span aria-hidden="true">←</span>
+          Back to Marketing &amp; Sales
+        </a>
         <div className="hp-intro">
           <div>
             <p className="eyebrow">PRICE HISTORY</p>

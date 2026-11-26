@@ -799,3 +799,65 @@
 }.mb-page .page-hero--bunkering > img{
   object-position: center 54%;
 }
+
+/* Corporate rounded card & button polish */
+.mb-page .mb-btn { border-radius: 10px; }
+.mb-page .mb-vessel-card, .mb-page .mb-why-card, .mb-page .mb-quality-card, .mb-page .mb-process-step {
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(64, 18, 56, 0.05);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.mb-page .mb-vessel-card:hover, .mb-page .mb-why-card:hover, .mb-page .mb-quality-card:hover, .mb-page .mb-process-step:hover {
+  border-color: rgba(167, 25, 112, 0.3);
+  transform: translateY(-5px);
+  box-shadow: 0 22px 46px rgba(64, 18, 56, 0.11);
+}
+.mb-page .mb-fuel-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #401238 0%, #2a0a24 100%);
+  box-shadow: 0 18px 40px rgba(64, 18, 56, 0.16);
+}
+.mb-page .mb-note {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--red);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(64, 18, 56, 0.04);
+}
+.mb-page .mb-disclaimer, .mb-page .mb-compliance-copy .mb-disclaimer {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.mb-page .mb-infra-figure img {
+  border-radius: 20px;
+  border: 1px solid rgba(64, 18, 56, 0.08);
+}
+.mb-page .mb-infra-list li { border-radius: 12px; }
+.mb-page .mb-safety-item {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.mb-page .mb-safety-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(244, 168, 214, 0.35);
+}
+.mb-page .mb-safety-note {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 4px solid var(--red);
+  border-radius: 14px;
+}
+.mb-page .mb-stat-card {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.mb-page .mb-stat-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.1);
+}
+.mb-page .mb-faq-item {
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(64, 18, 56, 0.03);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}

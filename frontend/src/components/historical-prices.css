@@ -2,10 +2,39 @@
   background: #f5f6f4;
 }.hp-back{
   display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 32px;
-  color: var(--red);
-  font: 700 12px 'Plus Jakarta Sans', 'Outfit', sans-serif;
-}.hp-back:hover{ text-decoration: underline; }.hp-intro{
+  padding: 0 16px;
+  border: 1px solid var(--navy);
+  border-radius: 6px;
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(6, 46, 59, 0.16);
+  font: 800 12px 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}.hp-back span{
+  font-size: 17px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}.hp-back:hover{
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(213, 16, 28, 0.22);
+  text-decoration: none;
+  transform: translateY(-2px);
+}.hp-back:hover span{
+  transform: translateX(-3px);
+}.hp-back:focus-visible{
+  outline: 3px solid rgba(213, 16, 28, 0.3);
+  outline-offset: 3px;
+}.hp-intro{
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(270px, 390px);
   gap: 56px;

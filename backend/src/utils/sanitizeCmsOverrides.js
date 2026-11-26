@@ -3,6 +3,7 @@ const sanitizeHtml = require("sanitize-html");
 const MAX_OVERRIDES = 500;
 const MAX_HTML_LENGTH = 100000;
 const SAFE_SELECTOR = /^main(?:>[a-z][a-z0-9-]*:nth-of-type\([1-9][0-9]*\))*$/i;
+const SAFE_TEXT_COLOR = /^#[0-9a-f]{6}$/i;
 
 const sanitizeMarkup = (value) =>
   sanitizeHtml(String(value ?? "").slice(0, MAX_HTML_LENGTH), {
@@ -20,10 +21,17 @@ const sanitizeMarkup = (value) =>
       a: ["href", "target", "rel"],
       button: ["type", "disabled"],
       img: ["src", "srcset", "sizes", "alt", "width", "height", "loading", "decoding"],
+      span: ["style"],
       source: ["src", "srcset", "sizes", "type", "media"],
       td: ["colspan", "rowspan", "headers"],
       th: ["colspan", "rowspan", "headers", "scope"],
       time: ["datetime"],
+    },
+    allowedStyles: {
+      span: {
+        color: [/^#[0-9a-f]{6}$/i, /^inherit$/i],
+        "font-size": [/^(?:[8-9]|[1-8][0-9]|9[0-6])px$/i, /^inherit$/i],
+      },
     },
     allowedSchemes: ["http", "https", "mailto", "tel"],
     allowedSchemesByTag: {
@@ -47,7 +55,14 @@ const sanitizeCmsOverrides = (overrides) => {
     if (!entry || typeof entry !== "object") return [];
     const selector = typeof entry.selector === "string" ? entry.selector.trim() : "";
     if (!SAFE_SELECTOR.test(selector)) return [];
-    return [{ selector, html: sanitizeMarkup(entry.html) }];
+    const color = typeof entry.styles?.color === "string" && SAFE_TEXT_COLOR.test(entry.styles.color)
+      ? entry.styles.color.toLowerCase()
+      : null;
+    return [{
+      selector,
+      html: sanitizeMarkup(entry.html),
+      ...(color ? { styles: { color } } : {}),
+    }];
   });
 };
 
