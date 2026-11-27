@@ -9444,22 +9444,35 @@
   navigation: auto;
 }
 
+/* Keep public-site route changes calm and continuous. The route wrapper is
+   keyed by pathname, so this runs once when the next page is ready to paint. */
+.site-shell .page-transition-wrapper {
+  animation: routePageEnter 0.2s ease-out backwards;
+}
+
+@keyframes routePageEnter {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 ::view-transition-old(root){
-  animation: newsPageExit 0.18s ease-in both;
+  animation: newsPageExit 0.1s ease-out both;
 }
 ::view-transition-new(root){
-  animation: newsPageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: newsPageEnter 0.2s ease-out both;
 }
 @keyframes newsPageExit{
   to{
     opacity: 0;
-    transform: scale(0.992);
   }
 }
 @keyframes newsPageEnter{
   from{
     opacity: 0;
-    transform: translateY(12px);
   }
 }
 @keyframes newsDetailContentEnter{
@@ -9473,16 +9486,26 @@
   }
 }
 .news-detail-header-inner{
-  animation: newsDetailContentEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: newsDetailContentEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }.news-detail-feature-wrap{
-  animation: newsDetailContentEnter 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  animation: newsDetailContentEnter 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
 }.news-detail-content-section{
-  animation: newsDetailContentEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  animation: newsDetailBodyEnter 0.28s ease-out 0.06s both;
+}
+@keyframes newsDetailBodyEnter{
+  from{ opacity: 0; }
+  to{ opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce){
   ::view-transition-old(root), ::view-transition-new(root),
-  .news-detail-header-inner, .news-detail-feature-wrap, .news-detail-content-section{
+  .news-detail-header-inner, .news-detail-feature-wrap, .news-detail-content-section,
+  .site-shell .page-transition-wrapper{
     animation: none !important;
+  }
+  .news-detail-gallery-grid img{
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 
@@ -9573,6 +9596,7 @@
   max-height: 560px;
   aspect-ratio: 2.15 / 1;
   object-fit: cover;
+  content-visibility: auto;
 }.news-detail-content-section{
   padding: clamp(48px, 6vw, 84px) 0 100px;
 }.news-detail-layout{
@@ -9664,8 +9688,9 @@
   max-height: 688px;
   overflow-y: auto;
   padding-right: 4px;
-  scrollbar-width: thin;
-  scrollbar-color: #c3cccf transparent;
+  scrollbar-width: none;
+}.news-detail-gallery-grid::-webkit-scrollbar{
+  display: none;
 }.news-detail-gallery-grid figure{
   flex: 1 1 calc((100% - 48px) / 4);
   min-width: 220px;
@@ -9689,7 +9714,15 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.25s ease;
+  content-visibility: auto;
+  opacity: 0;
+  transform: scale(1.025);
+  transition:
+    opacity 0.42s ease-out,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}.news-detail-gallery-grid img.is-loaded{
+  opacity: 1;
+  transform: scale(1);
 }.news-detail-gallery-grid button:hover img{
   transform: scale(1.035);
 }.news-detail-gallery-grid button:focus-visible{
@@ -9698,15 +9731,18 @@
 }.news-photo-lightbox{
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100dvh;
   z-index: 10000;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
+  overflow: hidden;
   background: rgba(2, 16, 23, 0.92);
 }.news-photo-lightbox-panel{
   width: min(1200px, 100%);
-  max-height: 90vh;
+  max-height: calc(100dvh - 32px);
   display: flex;
   flex-direction: column;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -9744,7 +9780,7 @@
   grid-template-columns: 56px minmax(0, 1fr) 56px;
   align-items: center;
   gap: 10px;
-  height: min(70vh, 720px);
+  height: min(70dvh, 720px);
   min-height: 0;
   padding: 0 12px;
 }.news-photo-lightbox-stage img{
@@ -9810,6 +9846,8 @@
   }.news-detail-layout{
     grid-template-columns: 1fr;
     gap: 48px;
+  }.news-detail-aside{
+    position: static;
   }.news-detail-content-section{
     padding: 48px 0 80px;
   }.news-detail-gallery-grid figure{
@@ -15120,5 +15158,272 @@
 @media (max-width: 390px) {
   .site-shell .management-profile-copy h1 {
     font-size: clamp(30px, 8.6vw, 34px);
+  }
+}
+
+/* Corporate Life cards: individual, rounded surfaces with a restrained
+   elevation system instead of the previous table-like presentation. */
+.site-shell .corporate-life-pillars {
+  gap: 20px;
+  border: 0;
+  background: transparent;
+}
+
+.site-shell .corporate-life-pillars article,
+.site-shell .corporate-life-path-grid article {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #dce5e7;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffff 0%, #fbfcfc 100%);
+  box-shadow: 0 14px 36px rgba(6, 46, 59, .07);
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+
+.site-shell .corporate-life-pillars article {
+  min-height: 310px;
+  padding: clamp(30px, 3vw, 44px);
+}
+
+.site-shell .corporate-life-pillars article:last-child {
+  border: 1px solid #dce5e7;
+}
+
+.site-shell .corporate-life-pillars article::after,
+.site-shell .corporate-life-path-grid article::after {
+  content: "";
+  position: absolute;
+  right: -72px;
+  bottom: -92px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: rgba(213, 16, 28, .035);
+  pointer-events: none;
+  transition: transform .3s ease, background .3s ease;
+}
+
+.site-shell .corporate-life-pillars article:hover,
+.site-shell .corporate-life-path-grid article:hover {
+  z-index: 1;
+  border-color: #c9d7da;
+  box-shadow: 0 22px 48px rgba(6, 46, 59, .12);
+  transform: translateY(-5px);
+}
+
+.site-shell .corporate-life-pillars article:hover::after,
+.site-shell .corporate-life-path-grid article:hover::after {
+  background: rgba(213, 16, 28, .06);
+  transform: scale(1.12);
+}
+
+.site-shell .corporate-life-pillars span,
+.site-shell .corporate-life-path-grid span {
+  display: inline-grid;
+  min-width: 38px;
+  height: 32px;
+  padding: 0 10px;
+  place-items: center;
+  border: 1px solid #f2cdd0;
+  border-radius: 9px;
+  background: #fff5f5;
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+.site-shell .corporate-life-pillars h3,
+.site-shell .corporate-life-path-grid h3 {
+  position: relative;
+  z-index: 1;
+  margin-top: 28px;
+  font-size: clamp(20px, 1.55vw, 24px);
+}
+
+.site-shell .corporate-life-pillars p,
+.site-shell .corporate-life-path-grid p {
+  position: relative;
+  z-index: 1;
+  color: #587078;
+}
+
+.site-shell .corporate-life-path-grid {
+  gap: 18px;
+}
+
+.site-shell .corporate-life-path-grid article {
+  min-height: 250px;
+  padding: 30px 28px;
+  border-top: 1px solid #dce5e7;
+}
+
+@media (max-width: 650px) {
+  .site-shell .corporate-life-pillars,
+  .site-shell .corporate-life-path-grid {
+    gap: 15px;
+  }
+
+  .site-shell .corporate-life-pillars article,
+  .site-shell .corporate-life-pillars article:last-child,
+  .site-shell .corporate-life-path-grid article {
+    min-height: 0;
+    padding: 26px 24px;
+    border: 1px solid #dce5e7;
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell .corporate-life-pillars article,
+  .site-shell .corporate-life-path-grid article {
+    transition: none;
+  }
+}
+
+/* Current opportunities: rounded, structured vacancy records. */
+.site-shell .current-opportunities-heading {
+  position: relative;
+  overflow: hidden;
+  align-items: center;
+  padding: 30px 34px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #073844 0%, #062e3b 68%, #0b3c48 100%);
+  box-shadow: 0 16px 38px rgba(6, 46, 59, .14);
+}
+
+.site-shell .current-opportunities-heading::after {
+  content: "";
+  position: absolute;
+  top: -95px;
+  right: 24%;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .025);
+  pointer-events: none;
+}
+
+.site-shell .current-opportunities-heading > * {
+  position: relative;
+  z-index: 1;
+}
+
+.site-shell .current-opportunities-heading h3 {
+  margin-top: 8px;
+  font-size: clamp(25px, 2.2vw, 31px);
+}
+
+.site-shell .career-search input {
+  min-height: 52px;
+  padding: 13px 18px;
+  border-color: rgba(255, 255, 255, .32);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .1);
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.site-shell .career-search input:hover {
+  border-color: rgba(255, 255, 255, .5);
+  background: rgba(255, 255, 255, .13);
+}
+
+.site-shell .career-vacancy-list {
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.site-shell .career-vacancy {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(30px, 3vw, 44px);
+  border: 1px solid #dce5e7;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffff 0%, #fcfdfd 100%);
+  box-shadow: 0 14px 36px rgba(6, 46, 59, .07);
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+
+.site-shell .career-vacancy::after {
+  content: "";
+  position: absolute;
+  right: -110px;
+  bottom: -135px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: rgba(213, 16, 28, .025);
+  pointer-events: none;
+}
+
+.site-shell .career-vacancy:hover {
+  border-color: #c7d6d9;
+  box-shadow: 0 22px 50px rgba(6, 46, 59, .11);
+  transform: translateY(-4px);
+}
+
+.site-shell .career-vacancy > * {
+  position: relative;
+  z-index: 1;
+}
+
+.site-shell .career-vacancy-top span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid #f2cdd0;
+  border-radius: 9px;
+  background: #fff5f5;
+  font-size: 10px;
+}
+
+.site-shell .career-vacancy-top h3 {
+  margin-top: 16px;
+  font-size: clamp(27px, 2.5vw, 35px);
+}
+
+.site-shell .career-vacancy-meta span {
+  padding: 8px 12px;
+  border: 1px solid #dfe8ea;
+  border-radius: 999px;
+  background: #f2f6f7;
+}
+
+.site-shell .career-document-download {
+  min-height: 48px;
+  padding: 0 19px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  box-shadow: 0 8px 18px rgba(213, 16, 28, .16);
+}
+
+.site-shell .careers-status {
+  padding: 42px 34px;
+  border: 1px solid #dce5e7;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(6, 46, 59, .05);
+}
+
+@media (max-width: 650px) {
+  .site-shell .current-opportunities-heading {
+    gap: 22px;
+    padding: 26px 22px;
+    border-radius: 14px;
+  }
+
+  .site-shell .career-vacancy {
+    padding: 24px 20px !important;
+    border-radius: 14px;
+  }
+
+  .site-shell .career-vacancy-top h3 {
+    font-size: 25px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell .career-vacancy {
+    transition: none;
   }
 }

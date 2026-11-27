@@ -1,5 +1,6 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import sriLankaMap from './assets/sri-lanka-districts.svg?raw';
 import fuelStations from './data/fuelStations.json';
 import lubricantProducts from './data/lubricants.json';
@@ -1736,6 +1737,7 @@ function NewsDetailPage({ newsId }) {
             <img
               src={displayImageUrl(item.featuredImage)}
               alt={item.title}
+              decoding="async"
               style={{ viewTransitionName: `news-image-${item._id}` }}
             />
           </figure>
@@ -1776,7 +1778,13 @@ function NewsDetailPage({ newsId }) {
               {galleryImages.map((image, index) => (
                 <figure key={`${image}-${index}`}>
                   <button type="button" onClick={(event) => { photoTriggerRef.current = event.currentTarget; setActivePhotoIndex(index); }} aria-label={`View photo ${index + 1} of ${galleryImages.length}`}>
-                    <img src={displayImageUrl(image)} alt={`${item.title} — image ${index + 1}`} loading="lazy" />
+                    <img
+                      src={displayImageUrl(image)}
+                      alt={`${item.title} — image ${index + 1}`}
+                      loading="lazy"
+                      decoding="async"
+                      onLoad={(event) => event.currentTarget.classList.add('is-loaded')}
+                    />
                   </button>
                 </figure>
               ))}
@@ -1784,7 +1792,7 @@ function NewsDetailPage({ newsId }) {
           </section>
         )}
       </section>
-      {isPhotoOpen && (
+      {isPhotoOpen && createPortal(
         <div className="news-photo-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" onClick={closePhoto}>
           <div className="news-photo-lightbox-panel" ref={lightboxRef} onClick={(event) => event.stopPropagation()}>
             <div className="news-photo-lightbox-top">
@@ -1806,7 +1814,8 @@ function NewsDetailPage({ newsId }) {
             </div>
             <p className="news-photo-lightbox-hint">Use the arrow keys to browse · Esc to close</p>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </main>
   );
@@ -6158,7 +6167,6 @@ function App() {
     if (nextPath.startsWith('/admin') || nextPath.startsWith('/login')) return;
     if (url.hash && nextPath === path) return;
     event.preventDefault();
-    if (!url.hash) jumpToPageTop();
     if (showOriginalPage) url.searchParams.set('cmsPreview', 'original');
     
     setMenuOpen(false);
@@ -6808,9 +6816,9 @@ function App() {
         </div>
       </header>
       <div
+        key={cleanPath}
         className="page-transition-wrapper"
         aria-busy={!showOriginalPage && !managedPageResolved}
-        style={{ visibility: showOriginalPage || managedPageResolved ? 'visible' : 'hidden' }}
       >
       {activeManagedPage && managedPageHasContent && !preserveOriginalTemplate && !showOriginalPage ? (
         <ManagedPage page={activeManagedPage} />
@@ -7189,6 +7197,7 @@ function App() {
           }
         />
       )}
+      </div>
       <footer id="footer">
         <div className="container footer-main">
           <div className="footer-brand">
@@ -7258,7 +7267,6 @@ function App() {
         </div>
       </footer>
       <PopupNotice />
-      </div>
     </div>
   );
 }
