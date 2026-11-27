@@ -34,6 +34,7 @@ const mobileAppRoutes = require("./routes/mobileAppRoutes");
 const historyPageRoutes = require("./routes/historyPageRoutes");
 const pageContentRoutes = require("./routes/pageContentRoutes");
 const googleDriveImageRoutes = require("./routes/googleDriveImageRoutes");
+const optimizedImageRoutes = require("./routes/optimizedImageRoutes");
 const tenderDownloadRoutes = require("./routes/tenderDownloadRoutes");
 const recycleBinRoutes = require("./routes/recycleBinRoutes");
 const priceAuditRoutes = require("./routes/priceAuditRoutes");
@@ -191,9 +192,22 @@ app.use("/api/auth/login", loginIpLimiter, loginAccountLimiter);
 app.use("/api/admin/contact-messages", publicFormLimiter);
 app.use("/api/tender-downloads", publicFormLimiter);
 app.use("/api/images/google-drive", imageProxyLimiter);
+app.use("/api/images/optimized", optimizedImageRoutes);
 app.use("/api/upload", uploadLimiter);
 app.use("/api", readLimiter);
 app.use("/api", writeLimiter);
+app.use("/api", (req, res, next) => {
+  if (
+    req.method === "GET" &&
+    !req.headers.authorization &&
+    !req.headers.cookie?.includes("ceypetco_session=") &&
+    !req.path.startsWith("/auth") &&
+    !req.path.startsWith("/admin/pages/public")
+  ) {
+    res.setHeader("Cache-Control", "public, max-age=30, stale-while-revalidate=60");
+  }
+  next();
+});
 app.use(auditAdminActivity);
 
 app.use("/api/auth", authRoutes);

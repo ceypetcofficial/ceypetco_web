@@ -14,6 +14,13 @@ export const AuthProvider = ({ children }) => {
         setUser(null);
         return;
       }
+      const pathname = window.location.pathname || "/";
+      const isAuthRoute = pathname.startsWith("/admin") || pathname.startsWith("/login");
+      const cachedUser = authService.getUser();
+      if (!isAuthRoute && !cachedUser) {
+        setUser(null);
+        return;
+      }
       const response = await authService.getMe();
       if (response.success) {
         setUser(response.data);

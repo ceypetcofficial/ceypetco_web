@@ -1,5 +1,5 @@
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import sriLankaMap from './assets/sri-lanka-districts.svg?raw';
 import fuelStations from './data/fuelStations.json';
@@ -16,19 +16,20 @@ import allServicesHeroImage from './images/allservices.webp';
 import displayImageUrl from './utils/displayImageUrl.js';
 import { apiBaseUrl, apiOrigin } from './utils/apiBaseUrl.js';
 import applyCmsOverrides, { scheduleCmsOverrides } from './utils/applyCmsOverrides.js';
-import MarineBunkeringPage from './components/marine-bunkering/MarineBunkeringPage.jsx';
-import ElectricMobilityContent from './components/electric-mobility/ElectricMobilityContent.jsx';
-import HistoricalPricesPage from './components/HistoricalPricesPage.jsx';
 import ManagedPage, { ManagedSections } from './components/ManagedPage.jsx';
-import GalleryPage from './components/GalleryPage.jsx';
+
+const MarineBunkeringPage = lazy(() => import('./components/marine-bunkering/MarineBunkeringPage.jsx'));
+const ElectricMobilityContent = lazy(() => import('./components/electric-mobility/ElectricMobilityContent.jsx'));
+const HistoricalPricesPage = lazy(() => import('./components/HistoricalPricesPage.jsx'));
+const GalleryPage = lazy(() => import('./components/GalleryPage.jsx'));
 
 const leadershipPortraits = {
-  '3BA78106-A40D-436A-8F9F-9DEF36503B8F': '/images/leadership/chairman-transparent.png',
-  'B8249848-9AC2-43F0-B073-525F33DD2005': '/images/leadership/mayura-transparent.png',
-  '5262E8D0-D480-432C-9468-5EF36852916E': '/images/leadership/garusinghe-transparent.png',
-  'B2200EB3-6497-49C5-9649-DEEE709BCE23': '/images/leadership/bandara-transparent.png',
-  'FD6AD157-EF7C-4416-A8D7-2F176B6E682D': '/images/leadership/chandana-transparent.png',
-  'ED872963-2C61-4299-BCFE-68DE67DCF409': '/images/leadership/priyantha-transparent.png',
+  '3BA78106-A40D-436A-8F9F-9DEF36503B8F': '/images/leadership/chairman-transparent.webp',
+  'B8249848-9AC2-43F0-B073-525F33DD2005': '/images/leadership/mayura-transparent.webp',
+  '5262E8D0-D480-432C-9468-5EF36852916E': '/images/leadership/garusinghe-transparent.webp',
+  'B2200EB3-6497-49C5-9649-DEEE709BCE23': '/images/leadership/bandara-transparent.webp',
+  'FD6AD157-EF7C-4416-A8D7-2F176B6E682D': '/images/leadership/chandana-transparent.webp',
+  'ED872963-2C61-4299-BCFE-68DE67DCF409': '/images/leadership/priyantha-transparent.webp',
 };
 
 const managementProfileSlug = (name = '') => String(name)

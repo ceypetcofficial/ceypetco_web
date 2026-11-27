@@ -26,6 +26,7 @@ pnpm-debug.log*
 
 # Runtime and uploaded files
 uploads/
+uploads-cache/
 
 # OS files
 .DS_Store

@@ -1,5 +1,5 @@
-const TARGET_BYTES = 3.5 * 1024 * 1024;
-const MAX_DIMENSION = 2200;
+const TARGET_BYTES = 900 * 1024;
+const MAX_DIMENSION = 1920;
 
 const canvasBlob = (canvas, type, quality) => new Promise((resolve, reject) => {
   canvas.toBlob((blob) => {

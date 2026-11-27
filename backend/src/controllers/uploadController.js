@@ -2,6 +2,12 @@ const path = require("path");
 const fs = require("fs");
 const crypto = require("crypto");
 const multer = require("multer");
+let sharp = null;
+try {
+  sharp = require("sharp");
+} catch (error) {
+  console.warn("sharp is unavailable; storing original uploaded images:", error.message);
+}
 const { getPublicAssetOrigin, isProduction } = require("../config/env");
 const { getPool } = require("../config/db");
 
@@ -103,9 +109,24 @@ const saveToDisk = async (req, isDoc) => {
   // Documents are private by default. Public-site editors must opt in explicitly.
   const isPrivate = isDoc && req.body?.visibility !== "public";
   const folder = isDoc ? "docs" : "images";
-  const uploadBuffer = req.file.buffer;
-  const uploadMime = req.file.mimetype;
-  const ext = path.extname(req.file.originalname).toLowerCase();
+  let uploadBuffer = req.file.buffer;
+  let uploadMime = req.file.mimetype;
+  let ext = path.extname(req.file.originalname).toLowerCase();
+  // Store new raster uploads in a delivery-friendly format. This keeps future
+  // media-library files small even before the public rendition cache is used.
+  if (sharp && !isDoc && ext !== ".gif") {
+    try {
+      uploadBuffer = await sharp(uploadBuffer, { failOn: "error", limitInputPixels: 80_000_000 })
+        .rotate()
+        .resize({ width: 2200, withoutEnlargement: true, fit: "inside" })
+        .webp({ quality: 82, effort: 2, smartSubsample: true })
+        .toBuffer();
+      uploadMime = "image/webp";
+      ext = ".webp";
+    } catch (error) {
+      console.warn("Image upload WebP conversion skipped; storing original:", error.message);
+    }
+  }
   const uniquePrefix = `${Date.now()}-${crypto.randomBytes(8).toString("hex")}`;
   // Keep the original document name inside its unique storage name. The static
   // download handler strips this prefix when setting Content-Disposition.
