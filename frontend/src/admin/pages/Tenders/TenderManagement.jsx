@@ -55,6 +55,15 @@ const divisionOptions = [
 
 const customDivisionValue = "__custom__";
 
+const tenderDocumentFilenameError = (filename = "") => {
+  const invalidCharacters = String(filename).match(/[%#]/g);
+  if (!invalidCharacters) return "";
+  const characters = [...new Set(invalidCharacters)].map((character) => `“${character}”`).join(" or ");
+  return `The file name cannot contain ${characters}. Rename the file and select it again.`;
+};
+
+const malformedDocumentUrl = (url = "") => /%(?![0-9a-f]{2})/i.test(String(url));
+
 const getApiOrigin = () =>
   (import.meta.env.VITE_API_BASE_URL || "")
     .replace(/\/+$/, "")
@@ -83,6 +92,7 @@ const TenderManagement = () => {
   const [showDelete, setShowDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
   const [docs, setDocs] = useState([]);
+  const [docFileErrors, setDocFileErrors] = useState({});
   const [uploadingDoc, setUploadingDoc] = useState(null);
   const fileInputRefs = useRef({});
 
@@ -110,6 +120,7 @@ const TenderManagement = () => {
     setEditing(null);
     setForm(emptyForm);
     setDocs([]);
+    setDocFileErrors({});
     setShowModal(true);
   };
 
@@ -137,6 +148,7 @@ const TenderManagement = () => {
       status: item.status || "draft",
     });
     setDocs(Array.isArray(item.documents) ? item.documents.map((d) => ({ ...d })) : []);
+    setDocFileErrors({});
     setShowModal(true);
   };
 
@@ -152,11 +164,28 @@ const TenderManagement = () => {
 
   const removeDoc = (index) => {
     setDocs((prev) => prev.filter((_, i) => i !== index));
+    setDocFileErrors((previous) => Object.fromEntries(
+      Object.entries(previous)
+        .filter(([key]) => Number(key) !== index)
+        .map(([key, value]) => [Number(key) > index ? Number(key) - 1 : key, value]),
+    ));
   };
 
   const uploadDocFile = async (index, e) => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
+    const filenameError = tenderDocumentFilenameError(file.name);
+    if (filenameError) {
+      setDocFileErrors((previous) => ({ ...previous, [index]: filenameError }));
+      toast.error(filenameError, { duration: 6000 });
+      e.target.value = "";
+      return;
+    }
+    setDocFileErrors((previous) => {
+      const next = { ...previous };
+      delete next[index];
+      return next;
+    });
     setUploadingDoc(index);
     try {
       const fd = new FormData();
@@ -184,6 +213,15 @@ const TenderManagement = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const fileError = Object.values(docFileErrors).find(Boolean);
+    if (fileError) {
+      toast.error(fileError, { duration: 6000 });
+      return;
+    }
+    if (docs.some((document) => malformedDocumentUrl(document.url))) {
+      toast.error("A document link contains an invalid percent sign. Rename and re-upload that file before saving.", { duration: 6000 });
+      return;
+    }
     setSaving(true);
     try {
       const payload = { ...form, priority: !!form.priority };
@@ -600,6 +638,11 @@ const TenderManagement = () => {
                         </button>
                       </div>
                     </div>
+                    {docFileErrors[index] && (
+                      <p className="text-xs font-semibold text-red-600" role="alert">
+                        {docFileErrors[index]}
+                      </p>
+                    )}
                   </div>
                 ))}
               </div>

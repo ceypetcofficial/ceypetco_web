@@ -59,6 +59,9 @@ const documentTypes = new Map([
   [".rar", new Set(["application/vnd.rar", "application/x-rar-compressed", "application/octet-stream"])],
 ]);
 const docFilter = (_req, file, cb) => {
+  if (/[%#]/.test(path.basename(file.originalname))) {
+    return cb(new Error('The file name cannot contain "%" or "#". Rename the file and upload it again.'));
+  }
   const allowedMimes = documentTypes.get(path.extname(file.originalname).toLowerCase());
   if (allowedMimes?.has(String(file.mimetype).toLowerCase())) return cb(null, true);
   cb(new Error("Unsupported document type"));
