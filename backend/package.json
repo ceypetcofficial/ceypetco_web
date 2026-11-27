@@ -24,7 +24,7 @@
   "license": "ISC",
   "type": "commonjs",
   "engines": {
-    "node": "22.x"
+    "node": ">=20"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -38,7 +38,9 @@
     "multer": "^2.4.0",
     "mysql2": "^3.24.4",
     "proxy-addr": "^2.0.8",
-    "sanitize-html": "^2.18.0",
+    "sanitize-html": "^2.18.0"
+  },
+  "optionalDependencies": {
     "sharp": "^0.34.5"
   }
 }
