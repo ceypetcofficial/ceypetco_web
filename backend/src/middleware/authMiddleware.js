@@ -14,7 +14,7 @@ const requestToken = (req) => {
 };
 
 const restrictedRoleApiPrefixes = {
-  tender_user: ["/api/auth", "/api/admin/tenders", "/api/upload"],
+  tender_user: ["/api/auth", "/api/admin/tenders", "/api/tender-downloads", "/api/upload"],
   marketing_user: ["/api/auth", "/api/admin/fuel-prices", "/api/admin/historical-prices", "/api/admin/product-specification", "/api/upload"],
   hr_user: ["/api/auth", "/api/admin/careers", "/api/upload"],
   media_user: [
@@ -29,6 +29,7 @@ const normalizeApiPath = (value) => {
   if (apiIndex > 0) requestPath = requestPath.slice(apiIndex);
   if (requestPath.startsWith("/admin/")) requestPath = `/api${requestPath}`;
   if (requestPath === "/auth" || requestPath.startsWith("/auth/")) requestPath = `/api${requestPath}`;
+  if (requestPath === "/tender-downloads" || requestPath.startsWith("/tender-downloads/")) requestPath = `/api${requestPath}`;
   if (requestPath === "/upload" || requestPath.startsWith("/upload/")) requestPath = `/api${requestPath}`;
   return requestPath || "/";
 };
