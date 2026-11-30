@@ -46,10 +46,98 @@ exports.create = async (req, res, next) => {
 
 exports.getAll = async (req, res, next) => {
   try {
-    const records = await TenderDownload.find().sort("-createdAt");
+    const [records, tenders] = await Promise.all([
+      TenderDownload.find().sort("-createdAt"),
+      Tender.find(),
+    ]);
+
+    const tenderMap = new Map(
+      tenders.map((tender) => [String(tender._id).toLowerCase(), tender])
+    );
+
+    const enrichedRecords = records.map((record) => {
+      const plain = typeof record.toObject === "function" ? record.toObject() : { ...record };
+      const matchedTender = plain.tenderId
+        ? tenderMap.get(String(plain.tenderId).toLowerCase())
+        : null;
+
+      const resolvedReference =
+        matchedTender?.reference?.trim() ||
+        (plain.tenderReference && plain.tenderReference !== "N/A" ? plain.tenderReference : "N/A");
+
+      return {
+        ...plain,
+        tenderTitle: matchedTender?.title || plain.tenderTitle || "N/A",
+        tenderReference: resolvedReference,
+        tenderDivision: matchedTender?.division || "",
+        tenderCategory: matchedTender?.category || "",
+        tenderStatus: matchedTender?.status || "",
+        tenderClosingDate: matchedTender?.closingDate || null,
+        downloadedAt: plain.downloadedAt || plain.createdAt,
+      };
+    });
+
+    const tenderNumber = typeof req.query?.tenderNumber === "string"
+      ? req.query.tenderNumber.trim().toLowerCase()
+      : "";
+    const search = typeof req.query?.search === "string"
+      ? req.query.search.trim().toLowerCase()
+      : "";
+    const fromDate = typeof req.query?.from === "string" && req.query.from.trim()
+      ? new Date(`${req.query.from.trim()}T00:00:00.000Z`)
+      : null;
+    const toDate = typeof req.query?.to === "string" && req.query.to.trim()
+      ? new Date(`${req.query.to.trim()}T23:59:59.999Z`)
+      : null;
+
+    const filtered = enrichedRecords.filter((item) => {
+      if (tenderNumber) {
+        const ref = String(item.tenderReference || "").toLowerCase();
+        if (!ref.includes(tenderNumber)) return false;
+      }
+
+      if (search) {
+        const haystack = [
+          item.tenderReference,
+          item.tenderTitle,
+          item.tenderDivision,
+          item.email,
+          item.mobileNumber,
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        if (!haystack.includes(search)) return false;
+      }
+
+      const itemDate = new Date(item.downloadedAt || item.createdAt);
+      if (fromDate && !Number.isNaN(fromDate.getTime()) && itemDate < fromDate) {
+        return false;
+      }
+      if (toDate && !Number.isNaN(toDate.getTime()) && itemDate > toDate) {
+        return false;
+      }
+
+      return true;
+    });
+
+    const uniqueEmails = new Set(
+      filtered.map((item) => String(item.email || "").trim().toLowerCase()).filter(Boolean)
+    );
+    const uniqueTenders = new Set(
+      filtered
+        .map((item) => String(item.tenderReference || item.tenderId || "").trim().toLowerCase())
+        .filter(Boolean)
+    );
+
     res.status(200).json({
       success: true,
-      data: records
+      data: filtered,
+      summary: {
+        totalDownloads: filtered.length,
+        uniqueDownloaders: uniqueEmails.size,
+        uniqueTenders: uniqueTenders.size,
+      },
     });
   } catch (err) {
     next(err);
