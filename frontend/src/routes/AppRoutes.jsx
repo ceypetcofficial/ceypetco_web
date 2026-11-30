@@ -66,7 +66,7 @@ const AppRoutes = () => {
           <Route path="notices" element={<NoticeManagement />} />
           <Route path="projects" element={<ProjectManagement />} />
           <Route path="tenders" element={<TenderManagement />} />
-          <Route path="tender-downloads" element={<ProtectedRoute roles={["super_admin", "admin"]}><TenderDownloadManagement /></ProtectedRoute>} />
+          <Route path="tender-downloads" element={<ProtectedRoute roles={["super_admin", "admin", "tender_user"]}><TenderDownloadManagement /></ProtectedRoute>} />
           <Route path="supplier-resources" element={<SupplierResources />} />
           <Route path="careers" element={<CareerManagement />} />
           <Route path="publications" element={<AnnualReportsManagement />} />

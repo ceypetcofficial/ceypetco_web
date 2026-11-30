@@ -7,8 +7,8 @@ const { authorize } = require("../middleware/roleMiddleware");
 // Public route to log a download
 router.post("/", c.create);
 
-// Protected admin route
-router.get("/", protect, authorize("super_admin", "admin"), c.getAll);
-router.delete("/:id", protect, authorize("super_admin", "admin"), c.remove);
+// Protected admin & tender user routes
+router.get("/", protect, authorize("super_admin", "admin", "tender_user"), c.getAll);
+router.delete("/:id", protect, authorize("super_admin", "admin", "tender_user"), c.remove);
 
 module.exports = router;

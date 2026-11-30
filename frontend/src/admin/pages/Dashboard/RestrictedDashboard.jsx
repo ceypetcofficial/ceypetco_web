@@ -1,10 +1,13 @@
-import { ArrowUpRight, BriefcaseBusiness, ClipboardList, Droplets, Newspaper } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, ClipboardList, DownloadCloud, Droplets, Newspaper } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../../context/AuthContext";
 import { accessForRole } from "../../roleAccess";
 
 const roleLinks = {
-  tender_user: [["/admin/tenders", "Tender Records", "Create, edit and remove tenders.", ClipboardList]],
+  tender_user: [
+    ["/admin/tenders", "Tender Records", "Create, edit and remove tenders.", ClipboardList],
+    ["/admin/tender-downloads", "Tender Downloads", "Search by tender number and generate tender download details reports.", DownloadCloud],
+  ],
   marketing_user: [
     ["/admin/fuel-prices", "Fuel Prices", "Manage current Marketing & Sales fuel prices.", Droplets],
     ["/admin/historical-prices", "Historical Prices", "Create, review, edit and remove the historical fuel and bitumen price archive.", Droplets],

@@ -1,8 +1,8 @@
 export const RESTRICTED_ROLE_ACCESS = {
   tender_user: {
     label: "Tender User",
-    description: "Create, update and remove tender records.",
-    paths: ["/admin/tenders"],
+    description: "Create, update and remove tender records and view tender download reports.",
+    paths: ["/admin/tenders", "/admin/tender-downloads"],
   },
   marketing_user: {
     label: "Marketing User",
