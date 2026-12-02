@@ -969,7 +969,7 @@ const RightToInformationSection = ({ data }) => {
   const officers = Array.isArray(data?.officers) ? data.officers : [];
 
   return (
-    <section className="rti-page content-section">
+    <section className="rti-page content-section" data-cms-managed="right-to-information">
       <div className="container">
         <div className="rti-heading">
           <div>

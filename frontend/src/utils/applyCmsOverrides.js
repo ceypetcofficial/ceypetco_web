@@ -94,6 +94,9 @@ const blankForeignText = (element) => {
 };
 
 const isSkipped = (element) => {
+  // Sections with their own admin editor (e.g. Right to Information) own their
+  // content; stale visual-editor overrides must not overwrite them.
+  if (element.closest("[data-cms-managed]")) return true;
   for (const name of SKIP_CLASSES) {
     if (element.classList.contains(name)) return true;
   }

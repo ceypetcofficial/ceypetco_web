@@ -247,7 +247,7 @@ export default function VisualPageEditor({form,setForm,save,upload,saving,canPub
         doc.addEventListener("pointercancel",end);
       };
       doc.querySelectorAll("main h1,main h2,main h3,main h4,main p,main li,main a,main button,main span:not(.icon):not([aria-hidden=true])").forEach(el=>{
-        if(el.dataset.cmsEditable==="true"||el.closest("[data-cms-ui]")||(el.matches("span[style]")&&el.parentElement?.closest("[data-cms-editable=true]")))return;
+        if(el.dataset.cmsEditable==="true"||el.closest("[data-cms-ui]")||el.closest("[data-cms-managed]")||(el.matches("span[style]")&&el.parentElement?.closest("[data-cms-editable=true]")))return;
         el.dataset.cmsEditable="true";
         el.contentEditable="true";
         el.spellcheck=true;
@@ -262,7 +262,7 @@ export default function VisualPageEditor({form,setForm,save,upload,saving,canPub
         el.addEventListener("blur",()=>{if(el.dataset.cmsDirty==="true")persistEditable(el)});
       });
       doc.querySelectorAll("main article,main a[class*='card'],main .team-row").forEach(card=>{
-        if(card.dataset.cmsCard==="true"||card.closest("[data-cms-ui]")||card.closest("main [data-cms-card]"))return;
+        if(card.dataset.cmsCard==="true"||card.closest("[data-cms-ui]")||card.closest("[data-cms-managed]")||card.closest("main [data-cms-card]"))return;
         card.dataset.cmsCard="true";
         const toolbar=doc.createElement("div");toolbar.dataset.cmsUi="true";toolbar.dataset.cmsCardToolbar="true";
         const detailsButton=doc.createElement("button");detailsButton.type="button";detailsButton.textContent="Edit details";
