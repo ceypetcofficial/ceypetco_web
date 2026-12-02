@@ -3,6 +3,28 @@ import { ArrowLeft, ChevronDown, ChevronUp, Copy, Database, Eye, GripVertical, I
 import api from "../../../services/api";
 import toast from "react-hot-toast";
 
+// Writes one canvas-edited Right to Information field back to /admin/rti-page.
+// The section's lang attribute says which language version is on screen.
+const saveRtiCanvasField=async(el,value)=>{
+  const lang=el.closest("[data-cms-managed]")?.getAttribute("lang");
+  const suffix=lang==="si"?"Si":lang==="ta"?"Ta":"";
+  const field=el.dataset.rtiField;
+  const {data:{data:page}}=await api.get("/admin/rti-page");
+  if(el.dataset.rtiOfficer===undefined){
+    const key=field==="panelTitle"?(suffix?`title${suffix}`:"heroTitle"):`${field}${suffix}`;
+    return api.put("/admin/rti-page",{[key]:value});
+  }
+  const officers=(page.officers||[]).map(officer=>({...officer}));
+  const officer=officers[Number(el.dataset.rtiOfficer)];
+  if(!officer)throw new Error("Officer not found. Reload the canvas and try again.");
+  if(field==="phones"||field==="emails"){
+    const list=[...(officer[field]||[])],item=Number(el.dataset.rtiItem);
+    if(value)list[item]=value;else list.splice(item,1);
+    officer[field]=list;
+  }else officer[`${field}${suffix}`]=value;
+  return api.put("/admin/rti-page",{officers});
+};
+
 const blockTypes=[
   ["content","Text Section","Heading and rich paragraph content"],
   ["split","Image + Text","Two-column image and editorial copy"],
@@ -246,6 +268,25 @@ export default function VisualPageEditor({form,setForm,save,upload,saving,canPub
         doc.addEventListener("pointerup",end);
         doc.addEventListener("pointercancel",end);
       };
+      // Right to Information: canvas edits save straight into the RTI page data
+      // (in the language currently shown) instead of HTML overrides, so the
+      // public site and the RTI admin page stay in sync.
+      doc.querySelectorAll("[data-cms-managed=right-to-information] [data-rti-field]").forEach(el=>{
+        if(el.dataset.cmsEditable==="true")return;
+        el.dataset.cmsEditable="true";
+        el.contentEditable="true";
+        el.spellcheck=true;
+        el.tabIndex=0;
+        el.title="Click to edit — saves to the Right to Information page";
+        el.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();el.focus()});
+        el.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();el.blur()}});
+        el.addEventListener("focus",()=>{el.dataset.rtiOriginal=el.textContent});
+        el.addEventListener("blur",()=>{
+          const value=el.textContent.replace(/\s+/g," ").trim();
+          if(value===(el.dataset.rtiOriginal||"").replace(/\s+/g," ").trim())return;
+          saveRtiCanvasField(el,value).then(()=>toast.success("Right to Information page updated")).catch(err=>{el.textContent=el.dataset.rtiOriginal||"";toast.error(`Could not save: ${err?.response?.data?.message||err.message}`)});
+        });
+      });
       doc.querySelectorAll("main h1,main h2,main h3,main h4,main p,main li,main a,main button,main span:not(.icon):not([aria-hidden=true])").forEach(el=>{
         if(el.dataset.cmsEditable==="true"||el.closest("[data-cms-ui]")||el.closest("[data-cms-managed]")||(el.matches("span[style]")&&el.parentElement?.closest("[data-cms-editable=true]")))return;
         el.dataset.cmsEditable="true";
@@ -288,6 +329,7 @@ export default function VisualPageEditor({form,setForm,save,upload,saving,canPub
   {kind:"regional-office",find:d=>d.querySelector(".regional-office-grid"),buttonLabel:"+ Add regional office",manager:"Regional offices",url:"/admin/regional-offices"},
   {kind:"mobile-app",find:d=>d.querySelector(".mobile-apps-grid"),buttonLabel:"+ Add app",manager:"Mobile apps",url:"/admin/mobile-apps"},
   {kind:"career",find:d=>d.querySelector(".career-vacancy-list"),buttonLabel:"+ Add vacancy",manager:"Career opportunities",url:"/admin/careers"},
+  {kind:"rti-officer",find:d=>d.querySelector("[data-cms-managed=right-to-information] .rti-officer-grid"),buttonLabel:"+ Add / manage officers",manager:"Right to Information",url:"/admin/right-to-information"},
 ];
 ADD_SECTIONS.forEach(section=>{
   const grid=section.find(doc);

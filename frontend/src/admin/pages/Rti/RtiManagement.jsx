@@ -63,6 +63,12 @@ export default function RtiManagement() {
 
   useEffect(() => { load(); }, [load]);
 
+  // Opened from the canvas editor's "+ Add / manage officers" button.
+  useEffect(() => {
+    if (!data || new URLSearchParams(window.location.search).get("create") !== "1") return;
+    setDialog((current) => current || { index: null, form: { ...emptyOfficer(), phones: "", emails: "" } });
+  }, [data]);
+
   const persist = async (payload, message) => {
     setSaving(true);
     try {

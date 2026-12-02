@@ -1002,17 +1002,17 @@ const RightToInformationSection = ({ data }) => {
       <div className="container">
         <div className="rti-heading">
           <div>
-            <p className="eyebrow">{local(data, 'sectionLabel')}</p>
-            <h2>{local(data, 'sectionTitle')}</h2>
+            <p className="eyebrow" data-rti-field="sectionLabel">{local(data, 'sectionLabel')}</p>
+            <h2 data-rti-field="sectionTitle">{local(data, 'sectionTitle')}</h2>
           </div>
-          <p>{local(data, 'sectionIntro')}</p>
+          <p data-rti-field="sectionIntro">{local(data, 'sectionIntro')}</p>
         </div>
 
         <div className="rti-intro-panel">
           <div className="rti-mark" aria-hidden="true">RTI</div>
           <div>
             <p className="eyebrow light">{labels.corporation}</p>
-            <h3>{panelTitle}</h3>
+            <h3 data-rti-field="panelTitle">{panelTitle}</h3>
           </div>
           <div className="rti-act">
             <small>{labels.legislation}</small>
@@ -1028,27 +1028,27 @@ const RightToInformationSection = ({ data }) => {
                   <Icon name={index === 0 ? 'shield' : 'user'} size={22} />
                 </div>
                 <div className="rti-officer-role">
-                  <p className="eyebrow">{local(officer, 'role')}</p>
+                  <p className="eyebrow" data-rti-officer={index} data-rti-field="role">{local(officer, 'role')}</p>
                 </div>
                 <span className="rti-officer-index">{String(index + 1).padStart(2, '0')}</span>
               </header>
 
               <div className="rti-officer-identity">
                 <small>{labels.name}</small>
-                <h3>{local(officer, 'name')}</h3>
+                <h3 data-rti-officer={index} data-rti-field="name">{local(officer, 'name')}</h3>
               </div>
 
               <dl className="rti-details">
                 {local(officer, 'designation') && (
                   <div>
                     <dt><Icon name="building" size={16} /> {labels.designation}</dt>
-                    <dd><strong>{local(officer, 'designation')}</strong></dd>
+                    <dd><strong data-rti-officer={index} data-rti-field="designation">{local(officer, 'designation')}</strong></dd>
                   </div>
                 )}
                 {local(officer, 'address') && (
                   <div>
                     <dt><Icon name="location" size={16} /> {labels.address}</dt>
-                    <dd><strong>{local(officer, 'address')}</strong></dd>
+                    <dd><strong data-rti-officer={index} data-rti-field="address">{local(officer, 'address')}</strong></dd>
                   </div>
                 )}
               </dl>
@@ -1057,10 +1057,10 @@ const RightToInformationSection = ({ data }) => {
                 {(officer.phones || []).length > 0 && (
                   <div>
                     <small>{labels.phone}</small>
-                    {officer.phones.map((phone) => (
+                    {officer.phones.map((phone, item) => (
                       <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} key={phone}>
                         <span className="rti-chip-icon"><Icon name="phone" size={14} /></span>
-                        {phone}
+                        <span data-rti-officer={index} data-rti-field="phones" data-rti-item={item}>{phone}</span>
                       </a>
                     ))}
                   </div>
@@ -1068,10 +1068,10 @@ const RightToInformationSection = ({ data }) => {
                 {(officer.emails || []).length > 0 && (
                   <div>
                     <small>{labels.email}</small>
-                    {officer.emails.map((email) => (
+                    {officer.emails.map((email, item) => (
                       <a href={`mailto:${email}`} key={email}>
                         <span className="rti-chip-icon">@</span>
-                        {email}
+                        <span data-rti-officer={index} data-rti-field="emails" data-rti-item={item}>{email}</span>
                       </a>
                     ))}
                   </div>
