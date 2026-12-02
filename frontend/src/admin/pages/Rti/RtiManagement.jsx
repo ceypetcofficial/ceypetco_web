@@ -6,20 +6,30 @@ import Modal from "../../components/Modal";
 import Loading from "../../components/Loading";
 import { Field, inputClass, textareaClass } from "../../components/form.jsx";
 
-const pageFields = [
-  ["heroLabel", "Hero label"],
-  ["heroTitle", "Hero title"],
-  ["heroIntro", "Hero introduction", true],
+const languages = [["", "English"], ["Si", "Sinhala"], ["Ta", "Tamil"]];
+
+// Page banner (shown above the section; translated automatically by the site).
+const bannerFields = [
+  ["heroLabel", "Banner label"],
+  ["heroTitle", "Banner title / English panel title"],
+  ["heroIntro", "Banner introduction", true],
+];
+
+// Section text shown only in the visitor's selected language.
+const localisedPageFields = [
   ["sectionLabel", "Section label"],
   ["sectionTitle", "Section title"],
   ["sectionIntro", "Section introduction", true],
-  ["titleSi", "Title (Sinhala)"],
-  ["titleTa", "Title (Tamil)"],
-  ["guidanceTitle", "Guidance title"],
-  ["guidanceText", "Guidance text", true],
 ];
 
-const languages = [["", "English"], ["Si", "Sinhala"], ["Ta", "Tamil"]];
+// Sinhala/Tamil versions of the dark panel title (English uses the banner title).
+const panelTitleFields = [["titleSi", "Panel title (Sinhala)"], ["titleTa", "Panel title (Tamil)"]];
+
+const pageFields = [
+  ...bannerFields,
+  ...localisedPageFields.flatMap(([key, label, long]) => languages.map(([suffix]) => [`${key}${suffix}`, label, long])),
+  ...panelTitleFields,
+];
 const officerFields = [["role", "Role"], ["name", "Name"], ["designation", "Designation"], ["address", "Official address"]];
 
 const emptyOfficer = () => ({
@@ -167,18 +177,50 @@ export default function RtiManagement() {
       </section>
 
       <form onSubmit={savePage} className="bg-white rounded-xl border border-slate-200 p-6 space-y-5">
-        <h2 className="font-bold text-lg text-[#092f3b]">Page text</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {pageFields.map(([key, label, long]) => (
-            <Field key={key} label={label}>
-              {long ? (
-                <textarea className={textareaClass} value={pageForm[key]} onChange={(event) => setPageForm((current) => ({ ...current, [key]: event.target.value }))} />
-              ) : (
-                <input className={inputClass} value={pageForm[key]} onChange={(event) => setPageForm((current) => ({ ...current, [key]: event.target.value }))} />
-              )}
-            </Field>
-          ))}
+        <div>
+          <h2 className="font-bold text-lg text-[#092f3b]">Page text</h2>
+          <p className="text-sm text-slate-500">Visitors see only the language they select on the website. Empty Sinhala or Tamil fields fall back to English.</p>
         </div>
+        <fieldset className="rounded-xl border border-slate-200 p-4">
+          <legend className="px-2 text-sm font-bold text-[#092f3b]">Page banner</legend>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {bannerFields.map(([key, label, long]) => (
+              <Field key={key} label={label}>
+                {long ? (
+                  <textarea className={`${textareaClass} min-h-[90px]`} value={pageForm[key]} onChange={(event) => setPageForm((current) => ({ ...current, [key]: event.target.value }))} />
+                ) : (
+                  <input className={inputClass} value={pageForm[key]} onChange={(event) => setPageForm((current) => ({ ...current, [key]: event.target.value }))} />
+                )}
+              </Field>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            {panelTitleFields.map(([key, label]) => (
+              <Field key={key} label={label}>
+                <input className={inputClass} value={pageForm[key]} onChange={(event) => setPageForm((current) => ({ ...current, [key]: event.target.value }))} />
+              </Field>
+            ))}
+          </div>
+        </fieldset>
+        {localisedPageFields.map(([key, label, long]) => (
+          <fieldset key={key} className="rounded-xl border border-slate-200 p-4">
+            <legend className="px-2 text-sm font-bold text-[#092f3b]">{label}</legend>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {languages.map(([suffix, language]) => {
+                const field = `${key}${suffix}`;
+                return (
+                  <Field key={field} label={language}>
+                    {long ? (
+                      <textarea className={`${textareaClass} min-h-[90px]`} value={pageForm[field]} onChange={(event) => setPageForm((current) => ({ ...current, [field]: event.target.value }))} />
+                    ) : (
+                      <input className={inputClass} value={pageForm[field]} onChange={(event) => setPageForm((current) => ({ ...current, [field]: event.target.value }))} />
+                    )}
+                  </Field>
+                );
+              })}
+            </div>
+          </fieldset>
+        ))}
         <button disabled={saving} className="px-5 py-2.5 rounded-lg bg-red-600 text-white font-semibold disabled:opacity-50">{saving ? "Saving..." : "Save page text"}</button>
       </form>
 

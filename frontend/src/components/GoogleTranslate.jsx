@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "../i18n/LanguageContext.jsx";
+import { announceSiteLanguage } from "../i18n/useSiteLanguage.js";
 
 const SCRIPT_ID = "google-translate-script";
 const CALLBACK_NAME = "ceypetcoGoogleTranslateInit";
@@ -46,6 +47,7 @@ const GoogleTranslate = () => {
   const widgetChangeHandlerRef = useRef(null);
 
   useEffect(() => {
+    announceSiteLanguage(selected);
     document.documentElement.lang = selected;
     document.documentElement.classList.toggle(
       "ceypetco-translated",

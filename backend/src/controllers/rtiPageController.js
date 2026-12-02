@@ -21,6 +21,16 @@ const defaults = {
   guidanceTitle: "Submit RTI requests to the Information Officer",
   guidanceText:
     "Requests for information should be addressed to the Information Officer. Appeals against a decision of the Information Officer may be made to the Designated Officer. For general CPC enquiries, please use the main contact directory.",
+  sectionLabelSi: "තොරතුරු දැනගැනීමේ අයිතිවාසිකම",
+  sectionLabelTa: "தகவல் அறியும் உரிமை",
+  sectionTitleSi: "නම් කළ නිලධාරී සහ තොරතුරු නිලධාරී",
+  sectionTitleTa: "குறித்தளிக்கப்பட்ட அலுவலர் மற்றும் தகவல் அதிகாரி",
+  sectionIntroSi: "ලංකා ඛනිජ තෙල් නීතිගත සංස්ථාව වෙත යොමු කරන තොරතුරු දැනගැනීමේ අයිතිවාසිකම් ඉල්ලීම් සඳහා නිල සම්බන්ධතා",
+  sectionIntroTa: "இலங்கை பெற்றோலியக் கூட்டுத்தாபனத்திற்கு அனுப்பப்படும் தகவல் அறியும் உரிமைக் கோரிக்கைகளுக்கான உத்தியோகபூர்வ தொடர்புகள்",
+  guidanceTitleSi: "තොරතුරු ඉල්ලීම් තොරතුරු නිලධාරී වෙත යොමු කරන්න",
+  guidanceTitleTa: "தகவல் கோரிக்கைகளை தகவல் அதிகாரியிடம் சமர்ப்பிக்கவும்",
+  guidanceTextSi: "තොරතුරු සඳහා වන ඉල්ලීම් තොරතුරු නිලධාරී වෙත යොමු කළ යුතුය. තොරතුරු නිලධාරීගේ තීරණයකට එරෙහි අභියාචනා නම් කළ නිලධාරී වෙත ඉදිරිපත් කළ හැකිය. සාමාන්‍ය විමසීම් සඳහා ප්‍රධාන සම්බන්ධතා නාමාවලිය භාවිත කරන්න.",
+  guidanceTextTa: "தகவல் கோரிக்கைகள் தகவல் அதிகாரிக்கு அனுப்பப்பட வேண்டும். தகவல் அதிகாரியின் தீர்மானத்திற்கு எதிரான மேன்முறையீடுகளை குறித்தளிக்கப்பட்ட அலுவலரிடம் சமர்ப்பிக்கலாம். பொது விசாரணைகளுக்கு பிரதான தொடர்பு அடைவைப் பயன்படுத்தவும்.",
   officers: [
     {
       role: "Designated Officer",
