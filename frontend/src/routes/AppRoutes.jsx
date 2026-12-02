@@ -32,6 +32,7 @@ const DivisionManagement = lazy(() => import("../admin/pages/Services/DivisionMa
 const DivisionEditor = lazy(() => import("../admin/pages/Services/DivisionEditor"));
 const PopupNoticeManagement = lazy(() => import("../admin/pages/Popups/PopupNoticeManagement"));
 const HistoryManagement = lazy(() => import("../admin/pages/History/HistoryManagement"));
+const RtiManagement = lazy(() => import("../admin/pages/Rti/RtiManagement"));
 const PageManagement = lazy(() => import("../admin/pages/Pages/PageManagement"));
 const ImageLibrary = lazy(() => import("../admin/pages/Media/ImageLibrary"));
 const RecycleBin = lazy(() => import("../admin/pages/RecycleBin/RecycleBin"));
@@ -74,6 +75,7 @@ const AppRoutes = () => {
           <Route path="team-members" element={<TeamMembersManagement />} />
           <Route path="about" element={<ManagementContactsManagement />} />
           <Route path="history" element={<HistoryManagement />} />
+          <Route path="right-to-information" element={<RtiManagement />} />
           <Route path="services-page" element={<ServicesManagement />} />
           <Route path="services-page/divisions" element={<DivisionManagement />} />
           <Route path="services-page/divisions/:slug" element={<DivisionEditor />} />

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-import { Activity, Fuel, LayoutDashboard, FileText, Wrench, Droplets, MapPin, Building2, Mail, Users, ChevronDown, ChevronRight, X, Newspaper, ClipboardList, BadgeAlert, Megaphone, Layers, Smartphone, Home, Compass, Contact, Settings, GraduationCap, BookOpen, FolderOpen, Images as ImagesIcon, ArchiveRestore, LogOut } from "lucide-react";
+import { Activity, Fuel, LayoutDashboard, FileText, Wrench, Droplets, MapPin, Building2, Mail, Users, ChevronDown, ChevronRight, X, Newspaper, ClipboardList, BadgeAlert, Megaphone, Layers, Smartphone, Home, Compass, Contact, Settings, GraduationCap, BookOpen, FolderOpen, Images as ImagesIcon, ArchiveRestore, LogOut, ShieldCheck } from "lucide-react";
 import { accessForRole } from "../roleAccess";
 
 const navigation=[
@@ -24,7 +24,7 @@ const navigation=[
     ["/admin/careers","Current Opportunities",GraduationCap],
   ]},
   {text:"Contact Us",icon:Contact,items:[
-    ["/admin/messages","Contact Us Details",Mail],
+    ["/admin/messages","Contact Us Details",Mail],["/admin/right-to-information","Right to Information",ShieldCheck],
   ]},
   {text:"System",icon:Settings,items:[
     ["/admin/users","Users & Roles",Users],["/admin/activity","User Activity",Activity],["/admin/recycle-bin","Recycle Bin",ArchiveRestore],["/admin/page-revisions","Page History",BookOpen],

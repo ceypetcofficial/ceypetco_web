@@ -43,6 +43,11 @@ userService.unlockLogin = async (id) => (await api.post(`/admin/users/${id}/unlo
 const homeServiceService = createResourceService("/admin/home-services");
 const serviceService = createResourceService("/admin/services");
 const mobileAppService = createResourceService("/admin/mobile-apps");
+const rtiPageService = {
+  get: async () => (await api.get("/admin/rti-page")).data,
+  update: async (data) => (await api.put("/admin/rti-page", data)).data,
+};
+
 const historyPageService = {
   get: async () => (await api.get("/admin/history-page")).data,
   update: async (data) => (await api.put("/admin/history-page", data)).data,
@@ -120,6 +125,7 @@ export {
   serviceService,
   mobileAppService,
   historyPageService,
+  rtiPageService,
   divisionService,
   popupNoticeService,
   getDashboardStats,

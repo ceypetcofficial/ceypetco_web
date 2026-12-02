@@ -916,6 +916,180 @@ const historyMilestones = [
   ],
 ];
 
+const defaultRtiPage = {
+  heroLabel: 'PUBLIC INFORMATION · RTI',
+  heroTitle: 'Right to Information',
+  heroIntro:
+    'Contact the officers appointed by Ceylon Petroleum Corporation under the Right to Information Act, No. 12 of 2016 to support official information requests',
+  sectionLabel: 'RIGHT TO INFORMATION',
+  sectionTitle: 'Designated and Information Officers',
+  sectionIntro:
+    'Official points of contact for Right to Information requests addressed to Ceylon Petroleum Corporation',
+  titleSi: 'තොරතුරු දැනගැනීමේ අයිතිවාසිකම',
+  titleTa: 'தகவல் அறியும் உரிமை',
+  guidanceTitle: 'Submit RTI requests to the Information Officer',
+  guidanceText:
+    'Requests for information should be addressed to the Information Officer. Appeals against a decision of the Information Officer may be made to the Designated Officer. For general CPC enquiries, please use the main contact directory.',
+  officers: [
+    {
+      role: 'Designated Officer', roleSi: 'නම් කළ නිලධාරී', roleTa: 'குறித்தளிக்கப்பட்ட அலுவலர்',
+      name: 'Mr. K.W. Samantha Pushpalal', nameSi: 'කේ.ඩබ්. සමන්ත පුෂ්පලාල් මහතා', nameTa: 'திரு. கே.டப். சமந்த புஷ்பலால்',
+      designation: 'Deputy General Manager (HR & Admin)', designationSi: 'නියෝජ්‍ය සාමාන්‍යාධිකාරි (මානව සම්පත් හා පාලන)', designationTa: 'பிரதி பொது முகாமையாளர் (ஆளணி மற்றும் நிர்வாகம்)',
+      address: 'No. 609, Dr. Danister De Silva Mawatha, Colombo 09', addressSi: 'අංක. 609, දොස්තර ඩැනිස්ටර් ද සිල්වා මාවත, කොළඹ 09', addressTa: 'இல.609, கலாநிதி டெனிஸ்டர் த சில்வா மாவத்தை, கொழும்பு - 09',
+      phones: ['+94 11 2106758', '+94 77 3856981'],
+      emails: ['dgm.hr@ceypetco.gov.lk'],
+    },
+    {
+      role: 'Information Officer', roleSi: 'තොරතුරු නිලධාරී', roleTa: 'தகவல் அதிகாரி',
+      name: 'Ms. R.M.Y.S. Rajakaruna', nameSi: 'ආර්.එම්.වයි.එස්. රාජකරුණා මහත්මිය', nameTa: 'திருமதி. ஆர்.எம்.வய்.எஸ். ராஜகருணா',
+      designation: 'Legal Officer', designationSi: 'නීති නිලධාරී', designationTa: 'சட்ட அதிகாரி',
+      address: 'No. 609, Dr. Danister De Silva Mawatha, Colombo 09', addressSi: 'අංක. 609, දොස්තර ඩැනිස්ටර් ද සිල්වා මාවත, කොළඹ 09', addressTa: 'இல.609, கலாநிதி டெனிஸ்டர் த சில்வா மாவத்தை, கொழும்பு - 09',
+      phones: ['+94 11 7296353', '+94 11 7296270'],
+      emails: ['infor.officer@ceypetco.gov.lk'],
+    },
+  ],
+};
+
+const rtiLabels = {
+  en: { name: 'Name', designation: 'Designation', address: 'Official address', phone: 'Telephone', email: 'Email' },
+  si: { name: 'නම', designation: 'තනතුර', address: 'රාජකාරි ලිපිනය', phone: 'දුරකතන අංකය', email: 'විද්‍යුත් තැපෑල' },
+  ta: { name: 'பெயர்', designation: 'பதவி', address: 'அலுவலக முகவரி', phone: 'தொலைபேசி இலக்கம்', email: 'மின்னஞ்சல்' },
+};
+
+const RightToInformationSection = ({ data }) => {
+  const { language } = useLanguage();
+  const suffix = language === 'si' ? 'Si' : language === 'ta' ? 'Ta' : '';
+  const labels = rtiLabels[language] || rtiLabels.en;
+  const local = (item, key) => (suffix && item[`${key}${suffix}`]) || item[key] || '';
+  const others = (item, key) =>
+    ['', 'Si', 'Ta']
+      .filter((s) => s !== suffix)
+      .map((s) => item[`${key}${s}`])
+      .filter((value) => value && value !== local(item, key));
+  const officers = Array.isArray(data?.officers) ? data.officers : [];
+
+  return (
+    <section className="rti-page content-section">
+      <div className="container">
+        <div className="rti-heading">
+          <div>
+            <p className="eyebrow">{data.sectionLabel}</p>
+            <h2>{data.sectionTitle}</h2>
+          </div>
+          <p>{data.sectionIntro}</p>
+        </div>
+
+        <div className="rti-intro-panel">
+          <div className="rti-mark" aria-hidden="true">RTI</div>
+          <div>
+            <p className="eyebrow light">CEYLON PETROLEUM CORPORATION</p>
+            <h3>{data.heroTitle || 'Right to Information'}</h3>
+            <div className="rti-trilingual">
+              {data.titleSi && <span lang="si">{data.titleSi}</span>}
+              {data.titleTa && <span lang="ta">{data.titleTa}</span>}
+            </div>
+          </div>
+          <div className="rti-act">
+            <small>GOVERNING LEGISLATION</small>
+            <strong>Right to Information Act, No. 12 of 2016</strong>
+          </div>
+        </div>
+
+        <div className="rti-officer-grid">
+          {officers.map((officer, index) => (
+            <article className="rti-officer-card" key={`${officer.role}-${index}`}>
+              <header className="rti-officer-top">
+                <div className="rti-officer-badge">
+                  <Icon name={index === 0 ? 'shield' : 'user'} size={22} />
+                </div>
+                <div className="rti-officer-role">
+                  <p className="eyebrow">{local(officer, 'role')}</p>
+                  {others(officer, 'role').length > 0 && (
+                    <span>{others(officer, 'role').join(' · ')}</span>
+                  )}
+                </div>
+                <span className="rti-officer-index">{String(index + 1).padStart(2, '0')}</span>
+              </header>
+
+              <div className="rti-officer-identity">
+                <small>{labels.name}</small>
+                <h3>{local(officer, 'name')}</h3>
+                {others(officer, 'name').map((value) => (
+                  <p className="rti-alt" key={value}>{value}</p>
+                ))}
+              </div>
+
+              <dl className="rti-details">
+                {local(officer, 'designation') && (
+                  <div>
+                    <dt><Icon name="building" size={16} /> {labels.designation}</dt>
+                    <dd>
+                      <strong>{local(officer, 'designation')}</strong>
+                      {others(officer, 'designation').map((value) => (
+                        <span className="rti-alt" key={value}>{value}</span>
+                      ))}
+                    </dd>
+                  </div>
+                )}
+                {local(officer, 'address') && (
+                  <div>
+                    <dt><Icon name="location" size={16} /> {labels.address}</dt>
+                    <dd>
+                      <strong>{local(officer, 'address')}</strong>
+                      {others(officer, 'address').map((value) => (
+                        <span className="rti-alt" key={value}>{value}</span>
+                      ))}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+
+              <div className="rti-contact-actions">
+                {(officer.phones || []).length > 0 && (
+                  <div>
+                    <small>{labels.phone}</small>
+                    {officer.phones.map((phone) => (
+                      <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} key={phone}>
+                        <span className="rti-chip-icon"><Icon name="phone" size={14} /></span>
+                        {phone}
+                      </a>
+                    ))}
+                  </div>
+                )}
+                {(officer.emails || []).length > 0 && (
+                  <div>
+                    <small>{labels.email}</small>
+                    {officer.emails.map((email) => (
+                      <a href={`mailto:${email}`} key={email}>
+                        <span className="rti-chip-icon">@</span>
+                        {email}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="rti-guidance">
+          <div>
+            <Icon name="globe" size={22} />
+          </div>
+          <div>
+            <p className="eyebrow">CONTACT GUIDANCE</p>
+            <h3>{data.guidanceTitle}</h3>
+            <p>{data.guidanceText}</p>
+          </div>
+          <a href="/contact?subject=Right%20to%20Information">
+            General contact directory <Icon name="arrow" size={16} />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 const defaultHistoryPage = {
   heroLabel: pageData['/history'].label,
   heroTitle: pageData['/history'].title,
@@ -4279,14 +4453,25 @@ function InnerPage({ type, preserveTemplate, managedSections }) {
   const { t } = useLanguage();
   const [loadedHeroImage, setLoadedHeroImage] = useState('');
   const [historyPage, setHistoryPage] = useState(defaultHistoryPage);
+  const [rtiPage, setRtiPage] = useState(defaultRtiPage);
   const page = type === '/history'
     ? { label: historyPage.heroLabel, title: historyPage.heroTitle, intro: historyPage.heroIntro, image: historyPage.heroImage }
+    : type === '/right-to-information'
+    ? { ...pageData['/right-to-information'], label: rtiPage.heroLabel, title: rtiPage.heroTitle, intro: rtiPage.heroIntro }
     : pageData[type === '/electric-mobility' ? '/ev-charging' : type] || pageData['/about'];
   useEffect(() => {
     if (type !== '/history') return undefined;
     let cancelled = false;
     api.get('/admin/history-page').then((res) => {
       if (!cancelled && res.data?.data) setHistoryPage(res.data.data);
+    }).catch(() => { });
+    return () => { cancelled = true; };
+  }, [type]);
+  useEffect(() => {
+    if (type !== '/right-to-information') return undefined;
+    let cancelled = false;
+    api.get('/admin/rti-page').then((res) => {
+      if (!cancelled && res.data?.data) setRtiPage({ ...defaultRtiPage, ...res.data.data });
     }).catch(() => { });
     return () => { cancelled = true; };
   }, [type]);
@@ -5247,106 +5432,7 @@ function InnerPage({ type, preserveTemplate, managedSections }) {
         </section>
       )}
       {type === '/right-to-information' && (
-        <section className="rti-page content-section">
-          <div className="container">
-            <div className="rti-heading">
-              <div>
-                <p className="eyebrow">RIGHT TO INFORMATION</p>
-                <h2>Nominated and Information Officers</h2>
-              </div>
-              <p>
-                Official points of contact for information requests addressed to
-                Ceylon Petroleum Corporation
-              </p>
-            </div>
-
-            <div className="rti-intro-panel">
-              <div className="rti-mark" aria-hidden="true">
-                RTI
-              </div>
-              <div>
-                <p className="eyebrow light">CEYLON PETROLEUM CORPORATION</p>
-                <h3>Report of nominated and information officers</h3>
-                <p>
-                  Use the contact details below to reach the appropriate officer
-                  regarding an official Right to Information enquiry
-                </p>
-              </div>
-              <span>No. 609, Dr. Danister de Silva Road, Colombo 09</span>
-            </div>
-
-            <div className="rti-officer-grid">
-              {[
-                {
-                  index: '01',
-                  role: 'Nominated Officer',
-                  name: 'Mr. K W Samantha Pushpalal',
-                  phones: ['+94 11 2106758', '+94 77 3856981'],
-                  email: 'dgm.hr@ceypetco.gov.lk',
-                },
-                {
-                  index: '02',
-                  role: 'Information Officer',
-                  name: 'Ms. R M Y S Rajakaruna',
-                  phones: ['+94 11 7296353'],
-                  email: 'infor.officer@ceypetco.gov.lk',
-                },
-              ].map((officer) => (
-                <article key={officer.role}>
-                  <div className="rti-officer-top">
-                    <span>{officer.index}</span>
-                    <div>
-                      <Icon name="shield" size={24} />
-                    </div>
-                  </div>
-                  <p className="eyebrow">{officer.role.toUpperCase()}</p>
-                  <h3>{officer.name}</h3>
-                  <div className="rti-address">
-                    <small>OFFICIAL ADDRESS</small>
-                    <p>No. 609, Dr. Danister de Silva Road, Colombo 09</p>
-                  </div>
-                  <div className="rti-contact-actions">
-                    <div>
-                      <small>TELEPHONE</small>
-                      {officer.phones.map((phone) => (
-                        <a
-                          href={`tel:${phone.replaceAll(' ', '')}`}
-                          key={phone}
-                        >
-                          <Icon name="phone" size={15} /> {phone}
-                        </a>
-                      ))}
-                    </div>
-                    <div>
-                      <small>EMAIL</small>
-                      <a href={`mailto:${officer.email}`}>
-                        <span>@</span> {officer.email}
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            <div className="rti-guidance">
-              <div>
-                <Icon name="globe" size={22} />
-              </div>
-              <div>
-                <p className="eyebrow">CONTACT GUIDANCE</p>
-                <h3>Direct your enquiry to the Information Officer</h3>
-                <p>
-                  For general assistance with CPC services, use the main contact
-                  directory. For RTI correspondence, use the official officer
-                  details shown above
-                </p>
-              </div>
-              <a href="/contact?subject=Right%20to%20Information">
-                General contact directory <Icon name="arrow" size={16} />
-              </a>
-            </div>
-          </div>
-        </section>
+        <RightToInformationSection data={rtiPage} />
       )}
       {['/annual-reports', '/publications'].includes(type) && (
         <section className="annual-reports-page content-section">
